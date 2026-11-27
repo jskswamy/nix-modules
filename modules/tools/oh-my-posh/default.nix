@@ -86,17 +86,17 @@ in {
       # defines an empty `set_poshcontext` stub in shellInit). Placed outside
       # conf.d/ so Fish does not source it prematurely before init.
       programs.fish.interactiveShellInit = lib.mkAfter ''
-        if test -f ~/.config/fish/oh-my-posh.fish
-          source ~/.config/fish/oh-my-posh.fish
+        if test -f ${lib.escapeShellArg "${config.xdg.configHome}/fish/oh-my-posh.fish"}
+          source ${lib.escapeShellArg "${config.xdg.configHome}/fish/oh-my-posh.fish"}
         end
       '';
 
-      home.file = {
-        ".config/oh-my-posh/config.toml".source = src.file "config.toml";
-        # Agent statusline themes, for `oh-my-posh <agent> --config <this>`.
-        ".config/oh-my-posh/claude.toml".source = src.file "claude.toml";
-        ".config/oh-my-posh/antigravity.toml".source = src.file "antigravity.toml";
-        ".config/fish/oh-my-posh.fish".source = fishSrc.file "oh-my-posh.fish";
+      xdg.configFile = {
+        # Symlink the whole directory via mkSource (`src.dir`) so XDG_CONFIG_HOME/oh-my-posh
+        # itself is a symlink — letting sandboxed tools resolve the two-hop chain
+        # from ~/.config/oh-my-posh without referencing the source repo directly.
+        "oh-my-posh".source = src.dir;
+        "fish/oh-my-posh.fish".source = fishSrc.file "oh-my-posh.fish";
       };
 
       home.activation = {
