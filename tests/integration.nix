@@ -717,6 +717,17 @@ in {
     && builtins.elem "caveman" (ssNames "skills" ssCli)
     && builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.claude or [])
     && !(builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.pi or []));
+  "caveman installs its CLI with telemetry off" = let
+    c = mk [T.caveman];
+  in
+    installs c "caveman" && c.home.sessionVariables.CAVEMAN_TELEMETRY == "0";
+  "caveman writes its rule only for hookless harness profiles" = let
+    data = (mk [T.caveman T.skillshare T.codex T.opencode]).home.activation.cavemanRules.data;
+  in
+    lib.hasInfix "/home/t/.codex/AGENTS.md" data
+    && lib.hasInfix "/home/t/.config/opencode/AGENTS.md" data
+    && lib.hasInfix "/home/t/.pi/agent/AGENTS.md" data
+    && !(lib.hasInfix ".claude" data);
   "skillshare binds Beads and EGM to Codex and Antigravity CLI but not Pi" =
     builtins.all (n: ssCliTargets n == ["antigravity-cli" "claude" "codex"]) ["beads" "egm"];
   "skillshare binds Claude-compatible bundles to Antigravity CLI" =

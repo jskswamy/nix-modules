@@ -12,6 +12,7 @@
     ../tools/opencode
     ../tools/herdr
     ../tools/ccstatusline
+    ../tools/caveman
     ../tools/beads
     ../tools/fabric
     ../tools/pet

@@ -90,7 +90,7 @@ that is not in one of its tools.
 
 | Group         | Tools                                                                                                                                 |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `agent-tools` | `antigravity-cli`, `ast-grep`, `codex`, `duckdb`, `opencode`, `herdr`, `ccstatusline`, `beads`, `fabric`, `pet`, `aide`, `skillshare` |
+| `agent-tools` | `antigravity-cli`, `ast-grep`, `codex`, `duckdb`, `opencode`, `herdr`, `ccstatusline`, `caveman`, `beads`, `fabric`, `pet`, `aide`, `skillshare` |
 | `cli-tools`   | `eza`, `bat`, `fd`, `ripgrep`, `fzf`, `zoxide`, `jump`, `any-nix-shell`                                                               |
 | `editor`      | `nvim`, `vim`, `fresh`                                                                                                                |
 | `git-tools`   | `git`, `gh-dash`, `git-absorb`, `git-lfs`, `git-lfs-transfer`, `delta`, `difftastic`, `jujutsu`, `lazygit`, `mergiraf`, `gpg`, `tig`, `hunk`, `leaf` |
@@ -117,7 +117,7 @@ Per-tool detail — what each one writes, what it installs, and what it adds
 to other tools — is in **[docs/tools.md](docs/tools.md)**.
 
 Tools include `agentgateway`, `aide`, `alacritty`, `antigravity-cli`,
-`any-nix-shell`, `bat`, `beads`, `ccstatusline`, `codebase-memory-mcp`,
+`any-nix-shell`, `bat`, `beads`, `caveman`, `ccstatusline`, `codebase-memory-mcp`,
 `codex`, `context7-mcp`, `delta`, `difftastic`, `direnv`, `eza`, `fabric`,
 `fd`, `fish`, `fzf`, `gh-dash`, `ghostty`, `git`, `git-lfs`, `git-lfs-transfer`, `gpg`,
 `herdr`, `herdr-app`, `hunk`, `jump`, `lazygit`, `leaf`, `local-mcp`, `mcp-nixos`,
