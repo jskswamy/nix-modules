@@ -94,6 +94,7 @@
   bundles =
     {
       ponytail = "DietrichGebert/ponytail";
+      caveman = "JuliusBrussee/caveman";
       superpowers = "obra/superpowers";
       beads = "steveyegge/beads";
       egm = "google/elephant-goldfish-model";
@@ -193,6 +194,11 @@
     ++ lib.optional (bundleTargets "ponytail" != profileNames) {
       name = "ponytail";
       args = ["install" "DietrichGebert/ponytail/skills" "--skill" (lib.concatStringsSep "," compat.ponytail.skills)];
+    }
+    # Caveman's plugin binds no Pi or OpenCode target either.
+    ++ lib.optional (bundleTargets "caveman" != profileNames) {
+      name = "caveman";
+      args = ["install" "JuliusBrussee/caveman/skills" "--skill" (lib.concatStringsSep "," compat.caveman.skills)];
     }
     ++ lib.optional (bundleTargets "superpowers" != profileNames) {
       name = "using-superpowers";

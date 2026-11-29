@@ -1,5 +1,5 @@
 {
-  "about": "Facts from `skillshare plugin discover <source> --json`, checked against what 0.27.0 actually binds. Agent compatibility refreshed against claude, pi, codex, opencode and antigravity-cli on the sources' default branches. Ponytail and Superpowers discover no OpenCode package, so opencode is omitted and their skills are installed standalone for targets the bundle does not reach. commit and skills retain the bundled-skills snapshot: skills are the standalone copies excluded where the native bundle is installed. To refresh agents, discover each source with every supported target configured; to refresh skills, inspect the source bundle and update its commit and skills together.",
+  "about": "Facts from `skillshare plugin discover <source> --json`, checked against what 0.27.0 actually binds. Agent compatibility refreshed against claude, pi, codex, opencode and antigravity-cli on the sources' default branches. Ponytail and Superpowers discover no OpenCode package and Caveman no Pi or OpenCode one, so those agents are omitted and their skills are installed standalone for targets the bundle does not reach. commit and skills retain the bundled-skills snapshot: skills are the standalone copies excluded where the native bundle is installed. To refresh agents, discover each source with every supported target configured; to refresh skills, inspect the source bundle and update its commit and skills together.",
   "plugins": {
     "ponytail": {
       "commit": "84740e3d34",
@@ -11,6 +11,34 @@
         "ponytail-gain",
         "ponytail-help",
         "ponytail-review"
+      ]
+    },
+    "caveman": {
+      "commit": "e74a11ccdb",
+      "agents": ["claude", "codex", "antigravity-cli"],
+      "skills": [
+        "cavecrew",
+        "caveman",
+        "caveman-commit",
+        "caveman-compress",
+        "caveman-discover",
+        "caveman-evidence-review",
+        "caveman-explore",
+        "caveman-help",
+        "caveman-learn",
+        "caveman-manage",
+        "caveman-optimize",
+        "caveman-review",
+        "caveman-setup",
+        "caveman-stats",
+        "investigate-first",
+        "lean-build",
+        "megacave",
+        "migration",
+        "safe-refactor",
+        "surgical-patch",
+        "ultracave",
+        "verify-and-stop"
       ]
     },
     "superpowers": {

@@ -694,7 +694,7 @@ in {
 
   # Bundles, from the discovery fixture.
   "skillshare plugins are exactly the approved bundles" =
-    ssNames "plugins" skillshare == lib.sort (a: b: a < b) (["beads" "egm" "ponytail" "superpowers"] ++ ssClaudeOnly ++ ssPiOnly ++ jskswamyBundles);
+    ssNames "plugins" skillshare == lib.sort (a: b: a < b) (["beads" "caveman" "egm" "ponytail" "superpowers"] ++ ssClaudeOnly ++ ssPiOnly ++ jskswamyBundles);
   "skillshare fixture covers every bundle" = builtins.all (n: ssCompat ? ${n}) (ssNames "plugins" skillshare);
   "skillshare binds each bundle to every compatible target" = builtins.all (e:
     ssTargets e == builtins.filter (t: builtins.elem ss.profiles.${t}.agent ssCompat.${e.name}.agents) ssAll)
@@ -712,6 +712,11 @@ in {
     && builtins.elem "ponytail" (ssCli.tools.skillshare.resources.excludes.claude or [])
     && builtins.elem "using-superpowers" (ssCli.tools.skillshare.resources.excludes.pi or [])
     && ssCli.tools.skillshare.declarations.opencodeConfigDirs == ["/home/t/.config/opencode"];
+  "skillshare binds Caveman to Claude, Codex and Antigravity CLI and installs its skills elsewhere" =
+    ssCliTargets "caveman" == ["antigravity-cli" "claude" "codex"]
+    && builtins.elem "caveman" (ssNames "skills" ssCli)
+    && builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.claude or [])
+    && !(builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.pi or []));
   "skillshare binds Beads and EGM to Codex and Antigravity CLI but not Pi" =
     builtins.all (n: ssCliTargets n == ["antigravity-cli" "claude" "codex"]) ["beads" "egm"];
   "skillshare binds Claude-compatible bundles to Antigravity CLI" =
@@ -754,7 +759,7 @@ in {
     && !(builtins.any (a: lib.hasInfix "superpowers-dev" a || lib.hasInfix "superpowers-marketplace" a || a == "--source-ref") ssArgs);
   "skillshare installs standalone skills for uncovered targets" =
     ssNames "skills" skillshare
-    == ["beads" "egm_review" "release" "setup-matt-pocock-skills"]
+    == ["beads" "caveman" "egm_review" "release" "setup-matt-pocock-skills"]
     && (ssEntry "skills" "release").args == ["install" "jskswamy/skills/skills/release" "-y"];
   "skillshare installs exactly the Matt Pocock bundle's skills standalone" =
     lib.take 2 ssMatt.args
@@ -764,7 +769,7 @@ in {
   "skillshare skips standalone Beads when every target has the plugin" =
     ssNames "skills" (mk [T.skillshare {tools.skillshare.profiles = lib.mkForce {inherit (ss.profiles) claude;};}]) == ["release"];
   "skillshare excludes only installed fallback skills on Claude targets" = builtins.all (t:
-    ssExcludes t == lib.sort (a: b: a < b) (lib.concatMap ssBundled ["beads" "egm" "mattpocock-skills"]))
+    ssExcludes t == lib.sort (a: b: a < b) (lib.concatMap ssBundled ["beads" "caveman" "egm" "mattpocock-skills"]))
   ssClaude;
   "skillshare leaves uncovered skills visible to Claude" = builtins.all (t: !(builtins.elem "release" (ssExcludes t))) ssClaude;
   "skillshare needs no excludes on Pi without redundant standalone installs" = ssExcludes "pi" == [];
