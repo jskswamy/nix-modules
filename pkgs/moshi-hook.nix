@@ -6,28 +6,28 @@
 # this formula only unpacks a prebuilt binary and never compiles anything.
 # Fetching the same binary directly via Nix skips that check entirely.
 _final: prev: let
-  moshiHookVersion = "0.4.60";
+  moshiHookVersion = "0.4.68";
 
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Darwin_arm64.tar.gz";
       stripRoot = false; # flat tarball, no wrapping directory
-      hash = "sha256-/+/OQVi0ZjXy8X0XnRsfrjqygqAAqA3s0PESZ4nNGeA=";
+      hash = "sha256-TxXfAp2Lsa1tLM2wdoR5i3hLtORLAG/kIaQK49VVRFQ=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Darwin_x86_64.tar.gz";
       stripRoot = false;
-      hash = "sha256-FR+NfPnSticEROARM3f+MsgDtegtMYeDsWLWIZcc/ig=";
+      hash = "sha256-p/ghhTOGmUeygpJugCTUvPguvzUP/EoTaGech1F43yA=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Linux_arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-zaNI4zxE2WfhxO3CF6WaaDXimOSJiExHY2o6vB3TF2U=";
+      hash = "sha256-N7Q7tlaPb9+iILWCVqLmEr3hntjyTnn9QE1sO1+tq4I=";
     };
     x86_64-linux = prev.fetchzip {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Linux_x86_64.tar.gz";
       stripRoot = false;
-      hash = "sha256-TbPx3/R30sGFMdZhAOOkiDMAOCi451Pb5ZSu62voD9k=";
+      hash = "sha256-mAja+fsH6ABUqrBmDF73+yOsFFlaS/JTOUccU+CAVsw=";
     };
   };
 
