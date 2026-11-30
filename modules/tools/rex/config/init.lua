@@ -1145,3 +1145,12 @@ rex.bind("ctrl+a>shift+r", "client.config.reload") -- ctrl+a > R
 -- ctrl+a>s: session switcher, matching tmux's choose-tree (prefix s).
 -- Settings stays on cmd+, (the macOS global shortcut).
 rex.bind("ctrl+a>s", "session.switch")
+
+-- BEGIN aide-mux-integration
+-- aide writes aide.lua beside this file; it is absent on machines without aide.
+package.path = (os.getenv("HOME") or "") .. "/.config/rex/?.lua;" .. package.path
+local ok, aide = pcall(require, "aide")
+if ok then
+	aide.setup()
+end
+-- END aide-mux-integration
