@@ -2,26 +2,26 @@
 # official pre-built binaries instead of nixpkgs, which lags upstream's
 # release cadence.
 _final: prev: let
-  version = "1.5.14";
-  buildId = "6591305019686912";
+  version = "1.5.20";
+  buildId = "6722198040346624";
   wholeVersion = "${version}-${buildId}";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha256-hfa7JclGEDGxgycEKCpqhv4Y7BtOUxbKRt2ATt0P2yY=";
+      hash = "sha256-NhsmsUJYkAIuU9OMitV0T+dp6th8weyBxyLyyNHufS4=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-x64/cli_mac_x64.tar.gz";
-      hash = "sha256-Dvdt2J+T+9ndxz4+Meq7mscSRqr5ScfygN2v5m4+2PU=";
+      hash = "sha256-V/JNcGjPSfAjdZo/kwzZqrxA6XO3VNMA0qcZG77B4To=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha256-vlPwGfgpIkVE1hI0cJFlF6ZDzOSVUF/KswQSWLv9yCc=";
+      hash = "sha256-einVWf7YlkcahG4GcCPu6E5L7WBlTx3QyeAPcGcVZes=";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha256-1iMt3eNu72ijNSyJnDDrHPtC5ZxPh4SI62UN9OQXxZA=";
+      hash = "sha256-VhaUcVZX/40+eQ/XI94KXovmJOlfi4OfFxy6/fM0q5s=";
     };
   };
 
