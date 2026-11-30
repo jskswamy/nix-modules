@@ -1,12 +1,12 @@
 # Provide rtk (Rust Token Killer) from upstream GitHub release binaries
 # instead of nixpkgs, keeping it fast to install without compiling from source.
 _final: prev: let
-  rtkVersion = "1.2.1";
+  rtkVersion = "1.3.0";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://github.com/rtk-ai/rtk/releases/download/v${rtkVersion}/rtk-aarch64-apple-darwin.tar.gz";
-      hash = "sha256-O8KpLx0+QE75nCAM3cwPSRfWxO1bEnp1GTipb1fU7Zo=";
+      hash = "sha256-+BXt5NGSlBUPtNXNa+M3ogB6xiG40/Zp9cnc55lu8TQ=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://github.com/rtk-ai/rtk/releases/download/v${rtkVersion}/rtk-x86_64-apple-darwin.tar.gz";
@@ -14,11 +14,11 @@ _final: prev: let
     };
     aarch64-linux = prev.fetchurl {
       url = "https://github.com/rtk-ai/rtk/releases/download/v${rtkVersion}/rtk-aarch64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-X9dRUf7q4rgbGET8qYiWEMx3QINhZT7z+V1LnT4nj08=";
+      hash = "sha256-hfQB6ZETaCekR/oOBEHPheadXvCyqZ2UqCWp+uOyGSs=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://github.com/rtk-ai/rtk/releases/download/v${rtkVersion}/rtk-x86_64-unknown-linux-musl.tar.gz";
-      hash = "sha256-dfZFJXEb6TVlemsijZKcJL2dGrfWQOo3SouRPltbrAU=";
+      hash = "sha256-ze+EExEVkmoanEKqTsJM2t+sQw11f5BCTTwHh2qoMWM=";
     };
   };
 
