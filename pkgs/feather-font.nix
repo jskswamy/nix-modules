@@ -5,7 +5,7 @@ with super; {
     pname = "feather-font";
   in
     stdenv.mkDerivation {
-      name = "${pname}-${version}";
+      inherit pname version;
 
       src = fetchzip {
         url = "https://github.com/dustinlyons/feather-font/archive/refs/tags/${version}.zip";
