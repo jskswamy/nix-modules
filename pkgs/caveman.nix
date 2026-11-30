@@ -7,11 +7,11 @@
 _: prev: {
   caveman = prev.stdenv.mkDerivation rec {
     pname = "caveman";
-    version = "4.2.0";
+    version = "5.1.0";
 
     src = prev.fetchurl {
       url = "https://registry.npmjs.org/@caveman-ai/cli/-/cli-${version}.tgz";
-      hash = "sha256-AQk49fKzaTYOJIqr1iCJ6aiUqI0AWs4pskqC2pu8xMw=";
+      hash = "sha256-6UwWSWCXqgt8DykQji8jfu5y+Zoako7TxVQbQI/l5ws=";
     };
 
     nativeBuildInputs = [prev.makeWrapper];
