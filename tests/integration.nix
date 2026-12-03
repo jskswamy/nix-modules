@@ -139,7 +139,7 @@ let
   ssArgs = lib.concatMap (e: e.args) (ssRes.skills ++ ssRes.plugins ++ ssRes.mcp ++ ssRes.hooks);
   ssExcludes = t: lib.sort (a: b: a < b) (ssRes.excludes.${t} or []);
   ssBundled = name: ssCompat.${name}.skills or [];
-  jskswamyBundles = ["bivouac" "codebase" "commit-tools" "craft" "devenv" "jot" "refactor" "sketch-note" "study" "typst-notes"];
+  jskswamyBundles = ["bivouac" "codebase" "commit-tools" "craft" "devenv" "gate" "jot" "refactor" "sketch-note" "study" "typst-notes"];
   ssRtk = builtins.fromJSON (builtins.readFile (lib.last (ssEntry "hooks" "rtk").args));
   # What the activation hands to reconcile.sh.
   ssDecl = ss.declarations;

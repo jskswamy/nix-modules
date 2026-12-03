@@ -185,6 +185,11 @@
       "agents": ["claude", "pi", "codex", "antigravity-cli", "opencode"],
       "skills": ["manage"]
     },
+    "gate": {
+      "commit": "c95fac7526",
+      "agents": ["claude", "pi", "codex", "antigravity-cli", "opencode"],
+      "skills": ["check", "setup"]
+    },
     "jot": {
       "commit": "5b24adf5f7",
       "agents": ["claude", "pi", "codex", "antigravity-cli", "opencode"],
