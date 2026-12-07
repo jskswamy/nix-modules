@@ -1147,10 +1147,25 @@ rex.bind("ctrl+a>shift+r", "client.config.reload") -- ctrl+a > R
 rex.bind("ctrl+a>s", "session.switch")
 
 -- BEGIN aide-mux-integration
--- aide writes aide.lua beside this file; it is absent on machines without aide.
-package.path = (os.getenv("HOME") or "") .. "/.config/rex/?.lua;" .. package.path
-local ok, aide = pcall(require, "aide")
-if ok then
-	aide.setup()
+do
+  local cfg_home = os.getenv("XDG_CONFIG_HOME")
+  if type(cfg_home) ~= "string" or cfg_home:sub(1, 1) ~= "/" then
+    local home = os.getenv("HOME")
+    if type(home) == "string" and home:sub(1, 1) == "/" then
+      cfg_home = home .. "/.config"
+    else
+      cfg_home = nil
+    end
+  end
+  local dir = cfg_home and (cfg_home .. "/rex") or nil
+  if dir then
+    local chunk = loadfile(dir .. "/aide.lua")
+    if type(chunk) == "function" then
+      local ok, aide = pcall(chunk)
+      if ok and type(aide) == "table" and type(aide.setup) == "function" then
+        pcall(aide.setup)
+      end
+    end
+  end
 end
 -- END aide-mux-integration
