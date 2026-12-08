@@ -13,5 +13,6 @@
     ../tools/zoxide
     ../tools/jump
     ../tools/any-nix-shell
+    ../tools/devenv
   ];
 }
