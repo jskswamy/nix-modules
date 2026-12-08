@@ -4,7 +4,7 @@
 #   or when flags (`-n`, `-p`) or multiple files are given, pass straight
 #   through to `bat` (which falls back to `/bin/cat` if `bat` is absent).
 # - When run interactively on a single readable file:
-#   - *.md / *.markdown / *.mdx -> `leaf` (terminal Markdown reader)
+#   - *.md / *.markdown / *.mdx -> `leaf --watch` (terminal Markdown reader)
 #   - *.pdf / images            -> `nvim` (`snacks.image` Kitty graphics viewer)
 #   - everything else           -> `bat`
 
@@ -43,7 +43,7 @@ ext=$(printf '%s' "${file##*.}" | tr '[:upper:]' '[:lower:]')
 case "$ext" in
 md | markdown | mdx)
 	if command -v leaf >/dev/null 2>&1; then
-		exec leaf "$file"
+		exec leaf --watch "$file"
 	fi
 	run_bat "$file"
 	;;

@@ -598,7 +598,7 @@ if vim.fn.executable(smart_cat) == 1 then
 
 	check("smart-cat routes piped .md to bat", run_sc({ md_file }, false) == "bat:" .. md_file)
 	check("smart-cat routes piped .pdf (e.g. cat foo.pdf | pbcopy) to bat", run_sc({ pdf_file }, false) == "bat:" .. pdf_file)
-	check("smart-cat routes interactive .md to leaf", run_sc({ md_file }, true) == "leaf:" .. md_file)
+	check("smart-cat routes interactive .md to leaf --watch", run_sc({ md_file }, true) == "leaf:--watch " .. md_file)
 	check("smart-cat routes interactive .pdf to nvim", run_sc({ pdf_file }, true) == "nvim:" .. pdf_file)
 	check("smart-cat routes interactive .png to nvim", run_sc({ png_file }, true) == "nvim:" .. png_file)
 	check("smart-cat routes interactive .txt to bat", run_sc({ txt_file }, true) == "bat:" .. txt_file)
