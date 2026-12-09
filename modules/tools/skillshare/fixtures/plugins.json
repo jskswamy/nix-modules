@@ -71,13 +71,14 @@
       "commit": "3d0b34821c",
       "agents": ["claude", "codex", "antigravity-cli"],
       "skills": [
-        "egm_bootstrap",
-        "egm_brainstorm",
-        "egm_draft",
-        "egm_drift_report",
-        "egm_resolve",
-        "egm_review",
-        "egm_review_loop"
+        "egm-bootstrap",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-drift-report",
+        "egm-lite",
+        "egm-resolve",
+        "egm-review",
+        "egm-review-loop"
       ]
     },
     "context7": {

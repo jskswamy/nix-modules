@@ -179,7 +179,7 @@
       args = ["install" "steveyegge/beads/plugins/beads/skills/beads" "-y"];
     }
     ++ lib.optional (bundleTargets "egm" != profileNames) {
-      name = "egm_review";
+      name = "egm-review";
       args = ["install" "google/elephant-goldfish-model/skills" "--kind" "skill" "--all" "-y"];
     }
     # The repository holds more skills than its bundle; select exactly the

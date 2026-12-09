@@ -735,7 +735,7 @@ in {
     && ssCliTargets "gopls-lsp" == ["claude"];
   "skillshare excludes bundled standalone skills on Antigravity CLI" =
     builtins.elem "beads" (ssCli.tools.skillshare.resources.excludes.antigravity-cli or [])
-    && builtins.elem "egm_review" (ssCli.tools.skillshare.resources.excludes.antigravity-cli or [])
+    && builtins.elem "egm-review" (ssCli.tools.skillshare.resources.excludes.antigravity-cli or [])
     && !(builtins.elem "commit" (ssCli.tools.skillshare.resources.excludes.antigravity-cli or []))
     && !(builtins.elem "commit" (ssCli.tools.skillshare.resources.excludes.codex or []))
     && !(ssCli.tools.skillshare.resources.excludes ? codex && builtins.elem "ask-matt" ssCli.tools.skillshare.resources.excludes.codex);
@@ -770,7 +770,7 @@ in {
     && !(builtins.any (a: lib.hasInfix "superpowers-dev" a || lib.hasInfix "superpowers-marketplace" a || a == "--source-ref") ssArgs);
   "skillshare installs standalone skills for uncovered targets" =
     ssNames "skills" skillshare
-    == ["beads" "caveman" "egm_review" "release" "setup-matt-pocock-skills"]
+    == ["beads" "caveman" "egm-review" "release" "setup-matt-pocock-skills"]
     && (ssEntry "skills" "release").args == ["install" "jskswamy/skills/skills/release" "-y"];
   "skillshare installs exactly the Matt Pocock bundle's skills standalone" =
     lib.take 2 ssMatt.args
