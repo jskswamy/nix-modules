@@ -141,7 +141,7 @@ let
   ssBundled = name: ssCompat.${name}.skills or [];
   jskswamyBundles = ["bivouac" "codebase" "commit-tools" "craft" "devenv" "gate" "jot" "refactor" "sketch-note" "study" "typst-notes"];
   ssRtk = builtins.fromJSON (builtins.readFile (lib.last (ssEntry "hooks" "rtk").args));
-  # What the activation hands to reconcile.sh.
+  # What the activation hands to reconcile.py.
   ssDecl = ss.declarations;
   ssNoGateway = mk [T.skillshare {tools.skillshare.enableAgentgateway = false;}];
   # A consumer adds an account profile and an MCP server for it alone.
@@ -666,7 +666,7 @@ in {
     !(builtins.any (lib.hasInfix "skillshare/config.yaml") (builtins.attrNames skillshare.home.file));
   "skillshare reconciles after writeBoundary" =
     builtins.elem "writeBoundary" skillshare.home.activation.skillshare.after
-    && lib.hasInfix "reconcile.sh" skillshare.home.activation.skillshare.data;
+    && lib.hasInfix "reconcile.py" skillshare.home.activation.skillshare.data;
   "skillshare activation updates default off" = !(ss.updateOnActivation or true) && !(ssDecl.updateOnActivation or true);
   "skillshare passes opted-in updates even without sync" = let
     c = mk [
@@ -681,7 +681,7 @@ in {
   in
     c.tools.skillshare.declarations.updateOnActivation;
   "skillshare activation ships the OpenCode helper beside reconcile" = let
-    script = lib.findFirst (lib.hasSuffix "reconcile.sh") "" (lib.splitString " " skillshare.home.activation.skillshare.data);
+    script = lib.findFirst (lib.hasSuffix "reconcile.py") "" (lib.splitString " " skillshare.home.activation.skillshare.data);
   in
     builtins.dirOf script
     != builtins.storeDir

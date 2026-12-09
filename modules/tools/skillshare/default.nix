@@ -2,8 +2,8 @@
 #
 # Skillshare writes resolved versions, digests and bindings back into its
 # config.yaml, so that file stays mutable and is never linked from the
-# store. Activation only adds what is missing through the CLI (see
-# reconcile.sh) and syncs; upstream updates are opt-in.
+# store. Activation reconciles declared resources through the CLI (see
+# reconcile.py) and syncs; upstream updates are opt-in.
 {
   config,
   lib,
@@ -244,9 +244,10 @@
         };
         description = ''
           Skillshare `options`: native per-server fields keyed by client,
-          which `skillshare mcp add` has no flag for (Claude's `oauth`, a
-          Codex timeout). Written into the new entry right after it is
-          added. Credentials must be environment references, never literals.
+          which `skillshare mcp add`/`edit` has no flag for (Claude's `oauth`,
+          OpenCode's `oauth`, a Codex timeout). Synced into the entry on add
+          and whenever the declared options change. Credentials must be
+          environment references, never literals.
         '';
       };
     };
@@ -306,9 +307,8 @@
   # One reconcile invocation for activation and the on-demand updater.
   reconcile = ''
     XDG_CONFIG_HOME=${lib.escapeShellArg config.xdg.configHome} \
-    PYTHON=${pkgs.python3}/bin/python3 \
-    PATH=${lib.makeBinPath [pkgs.jq pkgs.yq-go pkgs.coreutils pkgs.gnugrep]}:${config.home.profileDirectory}/bin:$PATH \
-      ${pkgs.bash}/bin/bash ${./.}/reconcile.sh ${lib.escapeShellArg skillshare} ${pkgs.writeText "skillshare-declarations.json" (builtins.toJSON declarations)}'';
+    PATH=${lib.makeBinPath [pkgs.yq-go pkgs.coreutils]}:${config.home.profileDirectory}/bin:$PATH \
+      ${pkgs.python3}/bin/python3 ${./.}/reconcile.py ${lib.escapeShellArg skillshare} ${pkgs.writeText "skillshare-declarations.json" (builtins.toJSON declarations)}'';
 
   # Upstream updates need the network and take minutes, so they run on
   # demand rather than on every activation unless updateOnActivation is set.
@@ -323,7 +323,7 @@ in {
       internal = true;
       readOnly = true;
       default = declarations;
-      description = "Everything activation hands reconcile.sh.";
+      description = "Everything activation hands reconcile.py.";
     };
 
     enable = mkToolEnable lib "skillshare";
@@ -401,11 +401,10 @@ in {
         `agentgateway`, each on every profile. Names you define are added
         alongside them. Context7 comes with its plugin bundle, not from here.
 
-        An entry is added only while Skillshare does not list its name;
-        activation never refreshes it afterwards. Changing `args` or
-        `profiles` of an existing server (a new Chrome DevTools pin, the
-        gateway port, another time package) needs `skillshare mcp remove
-        NAME` first.
+        Declared servers are reconciled on activation: changing `args`,
+        `profiles`, or `options` updates the existing entry in Skillshare
+        automatically via `skillshare mcp edit` and `.options` sync, while
+        undeclared servers are left untouched.
       '';
     };
 

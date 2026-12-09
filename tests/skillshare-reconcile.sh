@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Runs modules/tools/skillshare/reconcile.sh against a fake skillshare that
+# Runs modules/tools/skillshare/reconcile.py against a fake skillshare that
 # records its calls and answers list commands from a state directory, then
-# asserts the reconcile contract: add only what is missing, always sync,
-# warn (never delete) when an add fails.
+# asserts the reconcile contract: add missing entries, reconcile declared
+# changes, always sync, warn (never delete undeclared entries) on failure.
 # shellcheck disable=SC2016,SC2034,SC2329 # assertions are eval'd strings
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -51,14 +51,34 @@ case "$*" in
 		jq --slurpfile defs <(for f in "$FAKE_STATE/hook-defs"/*.json; do [[ -f $f ]] && jq -n --arg k "$(basename "$f" .json)" --slurpfile v "$f" '{($k): ($v[0] // {})}'; done | jq -s 'add // {}') \
 			'.source.entries |= with_entries(.value = ($defs[0][.key] // {}))'
 	;;
-"target add "*) fail "$3" && exit 1; echo "$3" >>"$FAKE_STATE/target" ;;
+"target add "*) fail "$3" && exit 1; grep -qx "$3" "$FAKE_STATE/target" 2>/dev/null || echo "$3" >>"$FAKE_STATE/target" ;;
+"target remove "*)
+	fail "$3" && exit 1
+	sed -i.bak "/^$3$/d" "$FAKE_STATE/target"
+	;;
 "target "*" --add-exclude "*)
 	fail "$2" && exit 1
 	t=$2
 	shift 2
 	while (($#)); do echo "$t:$2" >>"$FAKE_STATE/filter" && shift 2; done
 	;;
-"install "*) fail "$2" && exit 1; grep -qx "$(basename "$2")" "$FAKE_STATE/skill" 2>/dev/null || basename "$2" >>"$FAKE_STATE/skill" ;;
+"install "*)
+	fail "$2" && exit 1
+	skill_list=""
+	prev=""
+	for tok in "$@"; do
+		[[ $prev == "--skill" ]] && skill_list=$tok
+		prev=$tok
+	done
+	if [[ -n $skill_list ]]; then
+		IFS=, read -ra sks <<<"$skill_list"
+		for sk in "${sks[@]}"; do
+			grep -qx "$sk" "$FAKE_STATE/skill" 2>/dev/null || echo "$sk" >>"$FAKE_STATE/skill"
+		done
+	else
+		grep -qx "$(basename "$2")" "$FAKE_STATE/skill" 2>/dev/null || basename "$2" >>"$FAKE_STATE/skill"
+	fi
+	;;
 "plugin add "*)
 	fail "$3" && exit 1
 	name=$(basename "$3") targets=()
@@ -75,7 +95,10 @@ case "$*" in
 	grep -qx "$name" "$FAKE_STATE/plugin" 2>/dev/null || echo "$name" >>"$FAKE_STATE/plugin"
 	for target in "${targets[@]}"; do echo "$name:$target" >>"$FAKE_STATE/binding"; done
 	;;
-"mcp add "*) fail "$3" && exit 1; echo "$3" >>"$FAKE_STATE/mcp" ;;
+"mcp add "* | "mcp edit "*)
+	fail "$3" && exit 1
+	grep -qx "$3" "$FAKE_STATE/mcp" 2>/dev/null || echo "$3" >>"$FAKE_STATE/mcp"
+	;;
 "hooks add "* | "hooks edit "*)
 	fail "$3" && exit 1
 	grep -qx "$3" "$FAKE_STATE/hook" 2>/dev/null || echo "$3" >>"$FAKE_STATE/hook"
@@ -118,7 +141,7 @@ check() {
 run() {
 	: >"$FAKE_LOG"
 	set +e
-	bash modules/tools/skillshare/reconcile.sh "$fake" "$decl" "$@" 2>"$tmp/err"
+	python3 modules/tools/skillshare/reconcile.py "$fake" "$decl" "$@" 2>"$tmp/err"
 	rc=$?
 	set -e
 }
@@ -283,15 +306,43 @@ printf '{"bindings":{"claude":{"events":{"SessionStart":[{"hooks":[{"type":"comm
 run --no-sync
 check "changed hook definition is updated via hooks edit" 'grep -qx "hooks edit rex --file $hook_file" "$FAKE_LOG"'
 
-# `mcp add` has no flag for per-client options; reconcile writes them into
-# the new entry, and never into one that already existed.
+# MCP reconciliation: new servers get options; existing servers reconcile
+# options-only changes in place and CLI-field changes via `mcp edit`.
 jq '.mcp += [{"name": "oauthsrv", "args": ["mcp", "add", "oauthsrv", "--url", "https://x.invalid/mcp"], "options": {"claude": {"oauth": {"clientId": "id", "callbackPort": 8765}}}}]' "$decl" >"$tmp/opts.json"
 mv "$tmp/opts.json" "$decl"
 printf 'mcp:\n  servers:\n    oauthsrv:\n      url: https://x.invalid/mcp\n' >"$XDG_CONFIG_HOME/skillshare/config.yaml"
 run --no-sync
 check "a newly added MCP server gets its declared options" '[[ $(yq -o=json -I=0 ".mcp.servers.oauthsrv.options" "$XDG_CONFIG_HOME/skillshare/config.yaml") == "{\"claude\":{\"oauth\":{\"clientId\":\"id\",\"callbackPort\":8765}}}" ]]'
+run --no-sync
+check "an unchanged MCP server is not edited again" '! grep -q "^mcp edit oauthsrv" "$FAKE_LOG"'
 yq -i "del(.mcp.servers.oauthsrv.options)" "$XDG_CONFIG_HOME/skillshare/config.yaml"
 run --no-sync
-check "an existing MCP server is not given options again" '[[ $(yq ".mcp.servers.oauthsrv.options" "$XDG_CONFIG_HOME/skillshare/config.yaml") == null ]]'
+check "an existing MCP server with drifted options is reconciled in place without mcp edit" '[[ $(yq -o=json -I=0 ".mcp.servers.oauthsrv.options" "$XDG_CONFIG_HOME/skillshare/config.yaml") == "{\"claude\":{\"oauth\":{\"clientId\":\"id\",\"callbackPort\":8765}}}" ]] && ! grep -q "^mcp edit oauthsrv" "$FAKE_LOG"'
+jq '(.mcp[] | select(.name == "oauthsrv")).args = ["mcp", "add", "oauthsrv", "--target", "claude", "--url", "https://y.invalid/mcp", "--pi-options", "{\"oauth\":{\"clientId\":\"id\"}}"]' "$decl" >"$tmp/opts.json"
+mv "$tmp/opts.json" "$decl"
+run --no-sync
+check "an existing MCP server with changed args is updated via mcp edit" 'grep -qx "mcp edit oauthsrv --target claude --url https://y.invalid/mcp --pi-options {\"oauth\":{\"clientId\":\"id\"}}" "$FAKE_LOG"'
+jq '(.mcp[] | select(.name == "oauthsrv")).options = {} | (.mcp[] | select(.name == "oauthsrv")).args = ["mcp", "add", "oauthsrv", "--url", "https://x.invalid/mcp"]' "$decl" >"$tmp/opts.json"
+mv "$tmp/opts.json" "$decl"
+printf 'mcp:\n  servers:\n    oauthsrv:\n      url: https://x.invalid/mcp\n      piOptions:\n        oauth:\n          clientId: id\n      options:\n        claude:\n          oauth:\n            clientId: id\n' >"$XDG_CONFIG_HOME/skillshare/config.yaml"
+run --no-sync
+check "removing declared MCP options and piOptions clears them from config.yaml" 'grep -qx "mcp edit oauthsrv --url https://x.invalid/mcp" "$FAKE_LOG" && [[ $(yq ".mcp.servers.oauthsrv.options" "$XDG_CONFIG_HOME/skillshare/config.yaml") == null && $(yq ".mcp.servers.oauthsrv.piOptions" "$XDG_CONFIG_HOME/skillshare/config.yaml") == null ]]'
+
+# Target reconciliation: drifted config_dir/path replaces the target.
+printf 'targets:\n  claude:\n    path: %s\n  claude-extra:\n    agent: claude\n    config_dir: %s\n' "$HOME/.claude/skills" "$HOME/.old-extra" >"$XDG_CONFIG_HOME/skillshare/config.yaml"
+run --no-sync
+check "target with drifted config_dir is removed and re-added while unchanged target is skipped" 'grep -qx "target remove claude-extra" "$FAKE_LOG" && grep -qx "target add claude-extra --agent claude --config-dir $HOME/.claude-extra" "$FAKE_LOG" && ! grep -q "target remove claude$" "$FAKE_LOG"'
+
+# Multi-skill `--skill a,b,c` reconciliation: installs only newly added skills.
+jq '.skills += [{"name": "s1", "args": ["install", "org/bundle", "--skill", "s1,s2"]}]' "$decl" >"$tmp/multi.json"
+mv "$tmp/multi.json" "$decl"
+run --no-sync
+check "multi-skill bundle installs all declared skills on first run" 'grep -qx "install org/bundle --skill s1,s2" "$FAKE_LOG"'
+run --no-sync
+check "complete multi-skill bundle is not reinstalled" '! grep -q "^install org/bundle" "$FAKE_LOG"'
+jq '(.skills[] | select(.name == "s1")).args = ["install", "org/bundle", "--skill", "s1,s2,s3"]' "$decl" >"$tmp/multi.json"
+mv "$tmp/multi.json" "$decl"
+run --no-sync
+check "multi-skill bundle installs only newly added skills" 'grep -qx "install org/bundle --skill s3" "$FAKE_LOG"'
 
 exit "$fails"
