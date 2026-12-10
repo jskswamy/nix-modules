@@ -35,6 +35,17 @@ let
   hunkOnly = mk [T.hunk];
   leaf = mk [T.leaf];
   leafDisabled = mk [T.leaf {tools.leaf.enable = false;}];
+  leafReader = mk [T.leaf-reader {tools.leaf-reader.enable = true;}];
+  leafReaderWithSettings = mk [
+    T.leaf-reader
+    {
+      tools.leaf-reader = {
+        enable = true;
+        settings.links.placement = "floating";
+      };
+    }
+  ];
+  leafReaderDisabled = mk [T.leaf-reader];
   fish = mk [T.fish];
   fishStarship = mk [T.fish T.starship];
   workspaceRelative = mk [T.fish {nixModules.workspaceRoot = "src";}];
@@ -623,6 +634,15 @@ in {
   "disabled leaf installs nothing and writes no config" =
     !(installs leafDisabled "leaf")
     && !(leafDisabled.home.file ? ".config/leaf/config.toml");
+  "leaf-reader is opt-in by default" =
+    !(installs leafReaderDisabled "leaf-reader")
+    && !(leafReaderDisabled.home.file ? ".config/leaf/config.toml");
+  "leaf-reader installs package without config when settings is empty" =
+    installs leafReader "leaf-reader"
+    && !(leafReader.home.file ? ".config/leaf/config.toml");
+  "leaf-reader writes config.toml when settings are provided" =
+    installs leafReaderWithSettings "leaf-reader"
+    && leafReaderWithSettings.home.file ? ".config/leaf/config.toml";
   "git-tools includes leaf" = gitTools.tools.leaf.enable && installs gitTools "leaf";
   "gh-dash installs its package" = installs (mk [T."gh-dash"]) "gh-dash";
   "git-tools includes gh-dash" = gitTools.tools."gh-dash".enable && installs gitTools "gh-dash";

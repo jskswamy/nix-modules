@@ -22,6 +22,7 @@ import ./agentgateway.nix final prev
 // import ./herdr.nix final prev
 // import ./hunk.nix final prev
 // import ./leaf.nix final prev
+// import ./leaf-reader.nix final prev
 // import ./moshi-hook.nix final prev
 // import ./nexo.nix final prev
 // import ./nix-upgrade.nix final prev
