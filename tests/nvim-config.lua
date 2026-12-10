@@ -569,41 +569,84 @@ check("smart-cat script exists and is executable", vim.fn.executable(smart_cat) 
 
 if vim.fn.executable(smart_cat) == 1 then
 	local sc_tmp = vim.fn.tempname()
-	vim.fn.mkdir(sc_tmp .. "/bin", "p")
-	for _, tool in ipairs({ "bat", "leaf", "nvim" }) do
-		local p = sc_tmp .. "/bin/" .. tool
-		vim.fn.writefile({
-			"#!/usr/bin/env sh",
-			'printf "%s:%s\\n" "' .. tool .. '" "$*"',
-		}, p)
-		vim.fn.setfperm(p, "rwxr-xr-x")
+	vim.fn.mkdir(sc_tmp .. "/bin-reader", "p")
+	vim.fn.mkdir(sc_tmp .. "/bin-rivolink", "p")
+	for _, bin_dir in ipairs({ sc_tmp .. "/bin-reader", sc_tmp .. "/bin-rivolink" }) do
+		for _, tool in ipairs({ "bat", "nvim" }) do
+			local p = bin_dir .. "/" .. tool
+			vim.fn.writefile({
+				"#!/usr/bin/env sh",
+				'printf "%s:%s\\n" "' .. tool .. '" "$*"',
+			}, p)
+			vim.fn.setfperm(p, "rwxr-xr-x")
+		end
 	end
+
+	-- leaf-reader stub (DeepanshuMishraa/leaf: no --watch flag)
+	local reader_leaf = sc_tmp .. "/bin-reader/leaf"
+	vim.fn.writefile({
+		"#!/usr/bin/env sh",
+		'if [ "$1" = "--help" ]; then echo "Usage: leaf [open] [file]"; exit 0; fi',
+		'printf "leaf:%s\\n" "$*"',
+	}, reader_leaf)
+	vim.fn.setfperm(reader_leaf, "rwxr-xr-x")
+
+	-- RivoLink/leaf stub (legacy --watch flag)
+	local rivolink_leaf = sc_tmp .. "/bin-rivolink/leaf"
+	vim.fn.writefile({
+		"#!/usr/bin/env sh",
+		'if [ "$1" = "--help" ]; then echo "  -w, --watch  Watch file"; exit 0; fi',
+		'printf "leaf:%s\\n" "$*"',
+	}, rivolink_leaf)
+	vim.fn.setfperm(rivolink_leaf, "rwxr-xr-x")
+
 	local md_file = sc_tmp .. "/readme.md"
 	local pdf_file = sc_tmp .. "/paper.pdf"
 	local png_file = sc_tmp .. "/diagram.png"
+	local csv_file = sc_tmp .. "/data.csv"
+	local db_file = sc_tmp .. "/app.sqlite3"
+	local board_file = sc_tmp .. "/arch.excalidraw"
+	local design_file = sc_tmp .. "/hero.leaf"
+	local audio_file = sc_tmp .. "/song.mp3"
+	local model_file = sc_tmp .. "/mesh.glb"
 	local txt_file = sc_tmp .. "/notes.txt"
-	vim.fn.writefile({ "# hello" }, md_file)
-	vim.fn.writefile({ "%PDF-1.7" }, pdf_file)
-	vim.fn.writefile({ "PNG" }, png_file)
-	vim.fn.writefile({ "hello" }, txt_file)
+	for _, f in ipairs({ md_file, pdf_file, png_file, csv_file, db_file, board_file, design_file, audio_file, model_file, txt_file }) do
+		vim.fn.writefile({ "content" }, f)
+	end
 
-	local function run_sc(args, force_tty)
+	local function run_sc(args, force_tty, flavor)
+		local bin_dir = flavor == "rivolink" and (sc_tmp .. "/bin-rivolink") or (sc_tmp .. "/bin-reader")
 		local env = {
-			PATH = sc_tmp .. "/bin:/usr/bin:/bin",
+			PATH = bin_dir .. ":/usr/bin:/bin",
 			SMART_CAT_FORCE_TTY = force_tty and "1" or "0",
 		}
 		local res = vim.system(vim.list_extend({ smart_cat }, args), { text = true, env = env }):wait(2000)
 		return vim.trim(res.stdout or "")
 	end
 
+	-- Piped / flags / multi-file always route to bat
 	check("smart-cat routes piped .md to bat", run_sc({ md_file }, false) == "bat:" .. md_file)
 	check("smart-cat routes piped .pdf (e.g. cat foo.pdf | pbcopy) to bat", run_sc({ pdf_file }, false) == "bat:" .. pdf_file)
-	check("smart-cat routes interactive .md to leaf --watch", run_sc({ md_file }, true) == "leaf:--watch " .. md_file)
-	check("smart-cat routes interactive .pdf to nvim", run_sc({ pdf_file }, true) == "nvim:" .. pdf_file)
-	check("smart-cat routes interactive .png to nvim", run_sc({ png_file }, true) == "nvim:" .. png_file)
-	check("smart-cat routes interactive .txt to bat", run_sc({ txt_file }, true) == "bat:" .. txt_file)
 	check("smart-cat routes flags (-n) on .md to bat", run_sc({ "-n", md_file }, true) == "bat:-n " .. md_file)
 	check("smart-cat routes multiple files to bat", run_sc({ md_file, txt_file }, true) == "bat:" .. md_file .. " " .. txt_file)
+	check("smart-cat routes interactive .txt to bat", run_sc({ txt_file }, true) == "bat:" .. txt_file)
+
+	-- DeepanshuMishraa/leaf (leaf-reader) routing
+	check("smart-cat routes interactive .md to leaf open", run_sc({ md_file }, true) == "leaf:open " .. md_file)
+	check("smart-cat routes interactive .pdf to leaf open", run_sc({ pdf_file }, true) == "leaf:open " .. pdf_file)
+	check("smart-cat routes interactive .png to leaf open", run_sc({ png_file }, true) == "leaf:open " .. png_file)
+	check("smart-cat routes interactive .csv to leaf open", run_sc({ csv_file }, true) == "leaf:open " .. csv_file)
+	check("smart-cat routes interactive .sqlite3 to leaf open", run_sc({ db_file }, true) == "leaf:open " .. db_file)
+	check("smart-cat routes interactive .glb to leaf open", run_sc({ model_file }, true) == "leaf:open " .. model_file)
+	check("smart-cat routes interactive .excalidraw to leaf board", run_sc({ board_file }, true) == "leaf:board " .. board_file)
+	check("smart-cat routes interactive .leaf to leaf design", run_sc({ design_file }, true) == "leaf:design " .. design_file)
+	check("smart-cat routes interactive .mp3 to leaf play", run_sc({ audio_file }, true) == "leaf:play " .. audio_file)
+
+	-- RivoLink/leaf (legacy --watch) fallback routing
+	check("smart-cat routes interactive .md to leaf --watch with RivoLink/leaf", run_sc({ md_file }, true, "rivolink") == "leaf:--watch " .. md_file)
+	check("smart-cat routes interactive .pdf to nvim with RivoLink/leaf", run_sc({ pdf_file }, true, "rivolink") == "nvim:" .. pdf_file)
+	check("smart-cat routes interactive .png to nvim with RivoLink/leaf", run_sc({ png_file }, true, "rivolink") == "nvim:" .. png_file)
+	check("smart-cat routes interactive .csv to bat with RivoLink/leaf", run_sc({ csv_file }, true, "rivolink") == "bat:" .. csv_file)
 	vim.fn.delete(sc_tmp, "rf")
 end
 
@@ -694,14 +737,25 @@ if type(_G.EditorEnhancements) == "table" then
 	)
 	vim.api.nvim_buf_delete(rev_buf, { force = true })
 
-	-- open_in_leaf launches Snacks.terminal floating overlay with leaf
+	-- open_in_leaf launches Snacks.terminal floating overlay with leaf (reader: `leaf open`, board: `leaf board`)
 	local leaf_launched = nil
 	local orig_exec2 = vim.fn.executable
+	local orig_system = vim.system
 	vim.fn.executable = function(bin)
 		if bin == "leaf" then
 			return 1
 		end
 		return orig_exec2(bin)
+	end
+	vim.system = function(cmd, opts)
+		if cmd[1] == "leaf" and cmd[2] == "--help" then
+			return {
+				wait = function()
+					return { code = 0, stdout = "Usage: leaf [open] [file]", stderr = "" }
+				end,
+			}
+		end
+		return orig_system(cmd, opts)
 	end
 	_G.Snacks = _G.Snacks or {}
 	_G.Snacks.terminal = function(cmd, opts)
@@ -709,11 +763,11 @@ if type(_G.EditorEnhancements) == "table" then
 	end
 	local leaf_ok = _G.EditorEnhancements.open_in_leaf("/tmp/notes.md")
 	check(
-		"open_in_leaf launches Snacks.terminal floating window with leaf --watch, LEAF_EDITOR bridge, and target file",
+		"open_in_leaf launches Snacks.terminal floating window with leaf open, LEAF_EDITOR bridge, and target file",
 		leaf_ok
 			and leaf_launched
 			and leaf_launched.cmd[1] == "leaf"
-			and leaf_launched.cmd[2] == "--watch"
+			and leaf_launched.cmd[2] == "open"
 			and leaf_launched.cmd[3] == "/tmp/notes.md"
 			and leaf_launched.opts.win.position == "float"
 			and leaf_launched.opts.env
@@ -721,20 +775,32 @@ if type(_G.EditorEnhancements) == "table" then
 			and leaf_launched.opts.env.LEAF_EDITOR:find("leaf-nvim-edit", 1, true) ~= nil
 	)
 
-	-- toggle_leaf_split opens leaf --watch in a right split and keeps focus in the editor window
+	leaf_launched = nil
+	local board_ok = _G.EditorEnhancements.open_in_leaf("/tmp/arch.excalidraw")
+	check(
+		"open_in_leaf routes .excalidraw to leaf board",
+		board_ok
+			and leaf_launched
+			and leaf_launched.cmd[1] == "leaf"
+			and leaf_launched.cmd[2] == "board"
+			and leaf_launched.cmd[3] == "/tmp/arch.excalidraw"
+	)
+
+	-- toggle_leaf_split opens leaf in a right split and keeps focus in the editor window
 	leaf_launched = nil
 	local split_ok = _G.EditorEnhancements.toggle_leaf_split("/tmp/notes.md")
 	check(
-		"toggle_leaf_split launches leaf --watch in a right split with auto_insert=false",
+		"toggle_leaf_split launches leaf open in a right split with auto_insert=false",
 		split_ok
 			and leaf_launched
 			and leaf_launched.cmd[1] == "leaf"
-			and leaf_launched.cmd[2] == "--watch"
+			and leaf_launched.cmd[2] == "open"
 			and leaf_launched.cmd[3] == "/tmp/notes.md"
 			and leaf_launched.opts.win.position == "right"
 			and leaf_launched.opts.auto_insert == false
 	)
 	vim.fn.executable = orig_exec2
+	vim.system = orig_system
 
 	-- leaf_edit_from_rpc jumps host Neovim buffer to the requested line
 	local md_buf = vim.api.nvim_create_buf(false, true)

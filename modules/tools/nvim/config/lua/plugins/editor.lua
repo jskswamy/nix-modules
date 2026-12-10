@@ -283,7 +283,35 @@ local leaf_state = {
 	split_term = nil,
 	last_edit_win = nil,
 	autosave_group = nil,
+	flavor = nil,
 }
+
+local function detect_leaf_flavor()
+	if leaf_state.flavor then
+		return leaf_state.flavor
+	end
+	local ok, res = pcall(function()
+		return vim.system({ "leaf", "--help" }, { text = true }):wait(1000)
+	end)
+	local out = (ok and res) and ((res.stdout or "") .. (res.stderr or "")) or ""
+	leaf_state.flavor = out:find("--watch", 1, true) and "rivolink" or "reader"
+	return leaf_state.flavor
+end
+
+local function leaf_open_cmd(target)
+	if detect_leaf_flavor() == "rivolink" then
+		return { "leaf", "--watch", target }
+	end
+	local ext = vim.fn.fnamemodify(target, ":e"):lower()
+	if ext == "excalidraw" then
+		return { "leaf", "board", target }
+	elseif ext == "leaf" then
+		return { "leaf", "design", target }
+	elseif ext:match("^(mp3|m4a|m4b|flac|wav|aiff|aif|caf|ogg|opus|mka)$") then
+		return { "leaf", "play", target }
+	end
+	return { "leaf", "open", target }
+end
 
 local function leaf_editor_env()
 	local script = vim.fn.stdpath("config") .. "/scripts/leaf-nvim-edit"
@@ -356,8 +384,9 @@ local function open_in_leaf(filepath)
 	if not target then
 		return false
 	end
+	local cmd = leaf_open_cmd(target)
 	if _G.Snacks and Snacks.terminal then
-		leaf_state.float_term = Snacks.terminal({ "leaf", "--watch", target }, {
+		leaf_state.float_term = Snacks.terminal(cmd, {
 			cwd = vim.fn.fnamemodify(target, ":h"),
 			env = leaf_editor_env(),
 			win = {
@@ -369,7 +398,7 @@ local function open_in_leaf(filepath)
 		})
 		return true
 	end
-	vim.cmd("tabnew | terminal leaf --watch " .. vim.fn.shellescape(target))
+	vim.cmd("tabnew | terminal " .. table.concat(vim.tbl_map(vim.fn.shellescape, cmd), " "))
 	return true
 end
 
@@ -390,11 +419,12 @@ local function toggle_leaf_split(filepath)
 	if not target then
 		return false
 	end
+	local cmd = leaf_open_cmd(target)
 	if _G.Snacks and Snacks.terminal then
 		local term_fn = (type(Snacks.terminal) == "table" and type(Snacks.terminal.open) == "function")
 			and Snacks.terminal.open
 			or Snacks.terminal
-		leaf_state.split_term = term_fn({ "leaf", "--watch", target }, {
+		leaf_state.split_term = term_fn(cmd, {
 			cwd = vim.fn.fnamemodify(target, ":h"),
 			env = leaf_editor_env(),
 			auto_insert = false,
@@ -412,7 +442,7 @@ local function toggle_leaf_split(filepath)
 		end)
 		return true
 	end
-	vim.cmd("vertical botright split | terminal leaf --watch " .. vim.fn.shellescape(target))
+	vim.cmd("vertical botright split | terminal " .. table.concat(vim.tbl_map(vim.fn.shellescape, cmd), " "))
 	if vim.api.nvim_win_is_valid(edit_win) then
 		vim.api.nvim_set_current_win(edit_win)
 	end
