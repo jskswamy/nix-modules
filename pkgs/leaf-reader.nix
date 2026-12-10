@@ -23,6 +23,11 @@ _final: prev: let
     };
   };
 
+  rexPlugin = prev.fetchurl {
+    url = "https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v${version}/lua/leaf/init.lua";
+    hash = "sha256-5ep/IQPuhl5/z/81WtqFfO2BMf9fzrKtkv1+VSEDtG4=";
+  };
+
   src =
     sources.${prev.stdenv.hostPlatform.system}
     or (throw "Unsupported system for leaf-reader: ${prev.stdenv.hostPlatform.system}");
@@ -46,6 +51,7 @@ in {
     installPhase = ''
       runHook preInstall
       install -Dm755 leaf $out/bin/leaf
+      install -Dm644 ${rexPlugin} $out/share/leaf/rex/init.lua
       if [ -f LICENSE.assimp ]; then
         install -Dm644 LICENSE.assimp $out/share/doc/leaf/LICENSE.assimp
       fi

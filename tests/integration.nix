@@ -45,6 +45,19 @@ let
       };
     }
   ];
+  leafReaderRex = mk [
+    T.rex
+    T.leaf-reader
+    {
+      tools.leaf-reader = {
+        enable = true;
+        rex = {
+          enable = true;
+          links = true;
+        };
+      };
+    }
+  ];
   leafReaderDisabled = mk [T.leaf-reader];
   fish = mk [T.fish];
   fishStarship = mk [T.fish T.starship];
@@ -643,6 +656,11 @@ in {
   "leaf-reader writes config.toml when settings are provided" =
     installs leafReaderWithSettings "leaf-reader"
     && leafReaderWithSettings.home.file ? ".config/leaf/config.toml";
+  "leaf-reader rex integration installs plugin and loads it from terminal.lua" =
+    leafReaderRex.home.file ? ".config/rex/plugins/leaf/init.lua"
+    && lib.hasInfix "plugins/leaf/init.lua" leafReaderRex.home.file.".config/rex/terminal.lua".text;
+  "leaf-reader rex integration stays off by default" =
+    !(leafReader.home.file ? ".config/rex/plugins/leaf/init.lua");
   "git-tools includes leaf" = gitTools.tools.leaf.enable && installs gitTools "leaf";
   "gh-dash installs its package" = installs (mk [T."gh-dash"]) "gh-dash";
   "git-tools includes gh-dash" = gitTools.tools."gh-dash".enable && installs gitTools "gh-dash";
