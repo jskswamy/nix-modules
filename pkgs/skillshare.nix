@@ -1,25 +1,25 @@
 # Provide skillshare (skill, plugin and MCP manager) using pre-built binaries
 _final: prev: let
-  version = "0.38.2";
+  version = "0.38.6";
 
   base = "https://github.com/runkids/skillshare/releases/download/v${version}";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "${base}/skillshare_${version}_darwin_arm64.tar.gz";
-      hash = "sha256-ZT6E3nRHCVgoQXcjy0qg1ptOyEB3r0cnK+rERF5Loqk=";
+      hash = "sha256-WuU3wUKeDUO4mKxFB72oo7h8G8XymcDqTxIl47kbPPg=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "${base}/skillshare_${version}_darwin_amd64.tar.gz";
-      hash = "sha256-N9foFu7vg4Cm+Rof/XzDhj2wFN7Uk4ayE8stbxv5VJg=";
+      hash = "sha256-hvyWd5FGCLG/zrl9n+UYxPjGFaM4jyRH/QI/uD5Uw4s=";
     };
     aarch64-linux = prev.fetchurl {
       url = "${base}/skillshare_${version}_linux_arm64.tar.gz";
-      hash = "sha256-GRUC3Yh7AnMfwXI6tdWp9NBC3iUeGebIQAZTFRdLvX0=";
+      hash = "sha256-ki4pIOpdsQIn1s0toEtS+6s2nh29eSy11N81Bl98i8w=";
     };
     x86_64-linux = prev.fetchurl {
       url = "${base}/skillshare_${version}_linux_amd64.tar.gz";
-      hash = "sha256-CNN/XONlj/h9kgkg9TfYBsv+P0V56Xb6Lq/jZHWsP3Q=";
+      hash = "sha256-s7m5GBZuorXrbkVlvwzxttAEmb48+dAgqSTJgdONc0w=";
     };
   };
 
