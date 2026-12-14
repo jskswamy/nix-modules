@@ -19,23 +19,23 @@ max_height = 1800
 
 [opener]
 edit = [
-  { run = '${EDITOR:-nvim} "$@"', block = true, desc = "Edit in $EDITOR" },
+  { run = '${EDITOR:-nvim} %s', block = true, desc = "Edit in $EDITOR" },
 ]
 leaf_open = [
-  { run = 'if command -v leaf >/dev/null 2>&1; then leaf open "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf" },
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf open %s1; else ${EDITOR:-nvim} %s; fi', block = true, desc = "Open in Leaf" },
 ]
 leaf_board = [
-  { run = 'if command -v leaf >/dev/null 2>&1; then leaf board "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf Board" },
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf board %s1; else ${EDITOR:-nvim} %s; fi', block = true, desc = "Open in Leaf Board" },
 ]
 leaf_design = [
-  { run = 'if command -v leaf >/dev/null 2>&1; then leaf design "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf Design" },
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf design %s1; else ${EDITOR:-nvim} %s; fi', block = true, desc = "Open in Leaf Design" },
 ]
 leaf_play = [
-  { run = 'if command -v leaf >/dev/null 2>&1; then leaf play "$1"; else open "$@"; fi', block = true, desc = "Play in Leaf" },
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf play %s1; else open %s; fi', block = true, desc = "Play in Leaf" },
 ]
 open = [
-  { run = 'open "$@"', desc = "Open with macOS default", for = "macos" },
-  { run = 'xdg-open "$@"', orphan = true, desc = "Open with system default", for = "linux" },
+  { run = 'open %s', desc = "Open with macOS default", for = "macos" },
+  { run = 'xdg-open %s1', orphan = true, desc = "Open with system default", for = "linux" },
 ]
 
 [open]
