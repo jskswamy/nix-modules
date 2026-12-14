@@ -555,6 +555,15 @@ local tool_specs = {
 		split = { direction = "horizontal", side = "after", ratio = 0.50 },
 	},
 	{
+		key = "y",
+		name = "yazi",
+		title = "Yazi",
+		label = "yazi",
+		command = { "yazi" },
+		bounds = { 0.06, 0.06, 0.88, 0.88 },
+		split = { direction = "horizontal", side = "before", ratio = 0.30 },
+	},
+	{
 		key = "b",
 		name = "btop",
 		title = "Btop",

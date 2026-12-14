@@ -12,6 +12,7 @@
     ../tools/fzf
     ../tools/zoxide
     ../tools/jump
+    ../tools/yazi
     ../tools/any-nix-shell
     ../tools/devenv
   ];

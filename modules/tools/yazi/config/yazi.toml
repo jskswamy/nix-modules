@@ -1,0 +1,61 @@
+# Yazi configuration (~/.config/yazi/yazi.toml)
+# Managed by nix-modules (tools.yazi).
+#
+# Pairs with leaf (leaf-reader) for rich document/media viewing and falls back
+# to $EDITOR (nvim) for code and text files.
+
+[mgr]
+ratio = [1, 3, 4]
+sort_by = "natural"
+sort_dir_first = true
+show_hidden = false
+linemode = "size"
+
+[preview]
+wrap = "yes"
+tab_size = 2
+max_width = 1200
+max_height = 1800
+
+[opener]
+edit = [
+  { run = '${EDITOR:-nvim} "$@"', block = true, desc = "Edit in $EDITOR" },
+]
+leaf_open = [
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf open "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf" },
+]
+leaf_board = [
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf board "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf Board" },
+]
+leaf_design = [
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf design "$1"; else ${EDITOR:-nvim} "$@"; fi', block = true, desc = "Open in Leaf Design" },
+]
+leaf_play = [
+  { run = 'if command -v leaf >/dev/null 2>&1; then leaf play "$1"; else open "$@"; fi', block = true, desc = "Play in Leaf" },
+]
+open = [
+  { run = 'open "$@"', desc = "Open with macOS default", for = "macos" },
+  { run = 'xdg-open "$@"', orphan = true, desc = "Open with system default", for = "linux" },
+]
+
+[open]
+prepend_rules = [
+  # Markdown & docs -> Leaf (press `e` or `O` to edit in nvim instead)
+  { url = "*.{md,markdown,mdx}", use = ["leaf_open", "edit", "open"] },
+  { url = "*.{rst,epub,html,htm,docx,doc,pptx,ppt,xlsx,xls,ods,csv,tsv,db,sqlite,sqlite3}", use = ["leaf_open", "edit", "open"] },
+
+  # PDFs, images & 3D models -> Leaf
+  { url = "*.{pdf,png,jpg,jpeg,gif,webp,bmp,tiff,tif,heic,avif,icns,svg}", use = ["leaf_open", "open"] },
+  { url = "*.{glb,gltf,fbx,obj,stl,ply,3mf,usdz}", use = ["leaf_open", "open"] },
+
+  # Excalidraw & Leaf designs -> dedicated Leaf subcommands
+  { url = "*.excalidraw", use = ["leaf_board", "edit"] },
+  { url = "*.leaf", use = ["leaf_design", "edit"] },
+
+  # Audio -> Leaf player
+  { url = "*.{mp3,m4a,m4b,flac,wav,aiff,aif,caf,ogg,opus,mka}", use = ["leaf_play", "open"] },
+
+  # Code & plain text -> $EDITOR
+  { mime = "text/*", use = ["edit", "open"] },
+  { mime = "application/{json,ndjson,javascript,x-sh,xml,toml,yaml}", use = ["edit", "open"] },
+]

@@ -1,0 +1,10 @@
+# Yazi keybindings (~/.config/yazi/keymap.toml)
+# Managed by nix-modules (tools.yazi).
+
+[mgr]
+prepend_keymap = [
+  # Jump straight to $GIT_WORKSPACE (mirrors godir's root)
+  { on = ["g", "w"], run = 'shell -- ya emit cd "${GIT_WORKSPACE:-$HOME/source}"', desc = "Go to GIT_WORKSPACE" },
+  # Edit any file directly in $EDITOR (bypasses Leaf opener for .md/.excalidraw/etc.)
+  { on = ["e"], run = 'shell --block -- "${EDITOR:-nvim}" "$@"', desc = "Edit in $EDITOR" },
+]

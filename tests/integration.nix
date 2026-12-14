@@ -74,6 +74,7 @@ let
   fzf = mk [T.fzf];
   zoxide = mk [T.zoxide];
   jump = mk [T.jump];
+  yazi = mk [T.yazi];
   anyNixShell = mk [T."any-nix-shell"];
   bivouac = mk [T.bivouac {programs.bivouac.enable = true;}];
   bivouacText = bivouac.home.file.".config/bivouac/base.pkl".text;
@@ -601,7 +602,25 @@ in {
   "zoxide off does not enable it" = !(mk [T.zoxide {tools.zoxide.enable = false;}]).programs.zoxide.enable;
   "zoxide installs its package" = installs zoxide "zoxide";
 
-  "cli-tools installs all eight" = builtins.all (prefix: installs cliTools prefix) [
+  "yazi installs package and preview helpers" =
+    installs yazi "yazi"
+    && installs yazi "poppler"
+    && installs yazi "7zz"
+    && installs yazi "jq";
+  "yazi with package null installs nothing" = !(installs (mk [T.yazi {tools.yazi.package = null;}]) "yazi");
+  "yazi writes config and fish integration" =
+    yazi.home.file ? ".config/yazi/yazi.toml"
+    && yazi.home.file ? ".config/yazi/keymap.toml"
+    && yazi.home.file ? ".config/fish/functions/y.fish"
+    && yazi.home.file ? ".config/fish/conf.d/yazi.fish";
+  "disabled yazi installs nothing and writes no config" = let
+    d = mk [T.yazi {tools.yazi.enable = false;}];
+  in
+    !(installs d "yazi")
+    && !(d.home.file ? ".config/yazi/yazi.toml")
+    && !(d.home.file ? ".config/fish/functions/y.fish");
+
+  "cli-tools installs all nine" = builtins.all (prefix: installs cliTools prefix) [
     "any-nix-shell"
     "bat"
     "eza"
@@ -609,6 +628,7 @@ in {
     "fzf"
     "jump"
     "ripgrep"
+    "yazi"
     "zoxide"
   ];
 
@@ -751,7 +771,8 @@ in {
     && builtins.elem "using-superpowers" (ssCli.tools.skillshare.resources.excludes.pi or [])
     && ssCli.tools.skillshare.declarations.opencodeConfigDirs == ["/home/t/.config/opencode"];
   "skillshare binds Caveman to Claude, Codex and Antigravity CLI and installs its skills elsewhere" =
-    ssCliTargets "caveman" == ["antigravity-cli" "claude" "codex"]
+    ssCliTargets "caveman"
+    == ["antigravity-cli" "claude" "codex"]
     && builtins.elem "caveman" (ssNames "skills" ssCli)
     && builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.claude or [])
     && !(builtins.elem "caveman" (ssCli.tools.skillshare.resources.excludes.pi or []));
@@ -896,7 +917,8 @@ in {
     ssLocalMcp = mk [T.skillshare {tools.skillshare.enableLocalMcp = true;}];
     entry = lib.findFirst (e: e.name == "1mcp") {args = [];} ssLocalMcp.tools.skillshare.resources.mcp;
   in
-    ssNames "mcp" ssLocalMcp == ["1mcp" "agentgateway" "superlogical"]
+    ssNames "mcp" ssLocalMcp
+    == ["1mcp" "agentgateway" "superlogical"]
     && lib.takeEnd 2 entry.args == ["--url" "http://127.0.0.1:3051/mcp"]
     && installs ssLocalMcp "mcp-server-time"
     && installs ssLocalMcp "codebase-memory-mcp";
