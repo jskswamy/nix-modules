@@ -333,6 +333,15 @@ printf 'targets:\n  claude:\n    path: %s\n  claude-extra:\n    agent: claude\n 
 run --no-sync
 check "target with drifted config_dir is removed and re-added while unchanged target is skipped" 'grep -qx "target remove claude-extra" "$FAKE_LOG" && grep -qx "target add claude-extra --agent claude --config-dir $HOME/.claude-extra" "$FAKE_LOG" && ! grep -q "target remove claude$" "$FAKE_LOG"'
 
+# Nested skills.path schema (current skillshare config.yaml format).
+printf 'targets:\n  claude:\n    skills:\n      path: %s\n' "$HOME/.claude/skills" >"$XDG_CONFIG_HOME/skillshare/config.yaml"
+run --no-sync
+check "unchanged target using nested skills.path is not replaced" '! grep -q "target remove claude$" "$FAKE_LOG"'
+
+printf 'targets:\n  claude:\n    skills:\n      path: %s\n' "$HOME/.old-claude/skills" >"$XDG_CONFIG_HOME/skillshare/config.yaml"
+run --no-sync
+check "target with drifted nested skills.path is replaced" 'grep -qx "target remove claude" "$FAKE_LOG" && grep -qx "target add claude $HOME/.claude/skills" "$FAKE_LOG"'
+
 # Multi-skill `--skill a,b,c` reconciliation: installs only newly added skills.
 jq '.skills += [{"name": "s1", "args": ["install", "org/bundle", "--skill", "s1,s2"]}]' "$decl" >"$tmp/multi.json"
 mv "$tmp/multi.json" "$decl"

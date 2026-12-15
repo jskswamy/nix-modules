@@ -193,7 +193,9 @@ class Reconciler:
             if cur.get("config_dir") != cdir:
                 diffs.append("config_dir")
         elif len(args) >= 4 and not args[3].startswith("-"):
-            if cur.get("path") != args[3]:
+            skills = cur.get("skills")
+            cur_path = cur.get("path") or (skills.get("path") if isinstance(skills, dict) else None)
+            if cur_path != args[3]:
                 diffs.append("path")
         if not diffs:
             return None
