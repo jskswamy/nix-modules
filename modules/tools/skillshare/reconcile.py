@@ -36,6 +36,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+# Skillshare target names whose CLI binary differs from the target name.
+AGENT_CLI_BINS: dict[str, str] = {
+    "antigravity-cli": "agy",
+}
+
 
 @dataclass
 class Action:
@@ -648,8 +653,9 @@ class Reconciler:
 
         # Plugin sync installs through each agent's own CLI.
         for agent in self.decl.get("agents") or []:
-            if shutil.which(agent) is None:
-                self.warn(f"plugin sync needs `{agent}` on PATH; its plugins stay pending")
+            cli = AGENT_CLI_BINS.get(agent, agent)
+            if shutil.which(cli) is None:
+                self.warn(f"plugin sync needs `{cli}` on PATH; its plugins stay pending")
 
         self._run_timed_step(
             "syncing plugins (each agent CLI installs them; this can take several minutes)...",

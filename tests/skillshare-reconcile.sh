@@ -358,4 +358,21 @@ mv "$tmp/multi.json" "$decl"
 run --no-sync
 check "multi-skill bundle installs only newly added skills" 'grep -qx "install org/bundle --skill s3" "$FAKE_LOG"'
 
+# Target-to-CLI binary mapping: antigravity-cli resolves to `agy` on PATH.
+jq '.agents = ["antigravity-cli"]' "$decl" >"$tmp/agy.json"
+mv "$tmp/agy.json" "$decl"
+mkdir -p "$tmp/bin-with-agy"
+printf '#!/usr/bin/env bash\nexit 0\n' >"$tmp/bin-with-agy/agy"
+chmod +x "$tmp/bin-with-agy/agy"
+saved_path="$PATH"
+PATH="$tmp/bin-with-agy:$saved_path" run
+check "antigravity-cli does not warn when agy is on PATH" '! grep -q "plugin sync needs" "$tmp/err"'
+mkdir -p "$tmp/bin-no-agy"
+for tool in python3 yq jq; do
+	ln -sf "$(command -v "$tool")" "$tmp/bin-no-agy/$tool"
+done
+PATH="$tmp/bin-no-agy:/usr/bin:/bin" run
+check "antigravity-cli warns about missing agy when agy is not on PATH" 'grep -q "plugin sync needs \`agy\` on PATH" "$tmp/err"'
+PATH="$saved_path"
+
 exit "$fails"
