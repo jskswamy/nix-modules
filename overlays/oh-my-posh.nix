@@ -2,11 +2,11 @@
 # recent agent statusline features (such as Claude's .PromptCache fields,
 # added in v31.5.0).
 _final: prev: let
-  version = "33.4.1";
+  version = "33.4.2";
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v${version}/posh-darwin-arm64";
-      hash = "sha256-P4Zn2RjfIusul10Nw5xxCBt8722EOjPAcMQF8Dn7qBA=";
+      hash = "sha256-gh9Hax+Bhjy7U+6rF6Gv9oKqrcxyk8BLgLrAwPkiOYw=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v${version}/posh-darwin-amd64";
@@ -14,11 +14,11 @@ _final: prev: let
     };
     x86_64-linux = prev.fetchurl {
       url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v${version}/posh-linux-amd64";
-      hash = "sha256-SPD2Gx8QbsKW8CTrquZ1xM1vKhhaQTL5rfzU2386Op0=";
+      hash = "sha256-h4F6DNx367jQN3hLwTVElm5KMBDdTxjr8OvLMG4oSqI=";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v${version}/posh-linux-arm64";
-      hash = "sha256-MgAZNttPUdfuTVMSgj0fty7ajsH+bOLvyrqITsM9YSk=";
+      hash = "sha256-C3Yk7jTxHWFtjQ8Do3YlGNN5sU6J0tNJKCgZdezL0PI=";
     };
   };
 in {

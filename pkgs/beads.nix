@@ -1,13 +1,13 @@
 # Override beads to latest version using pre-built binaries
 # This avoids needing a specific Go version to compile from source
 _: prev: let
-  beadsVersion = "1.3.4";
+  beadsVersion = "1.4.0";
 
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/gastownhall/beads/releases/download/v${beadsVersion}/beads_${beadsVersion}_darwin_arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-YlqgQLi6Hm3NBxYJ3R5aKlmmgrefBkSmc4eSemwZFKM=";
+      hash = "sha256-7xSwl2+v3TW56D7TkRqzcJzQGQ25gyNL2izDoEJ/sRc=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/gastownhall/beads/releases/download/v${beadsVersion}/beads_${beadsVersion}_darwin_amd64.tar.gz";
@@ -17,12 +17,12 @@ _: prev: let
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/gastownhall/beads/releases/download/v${beadsVersion}/beads_${beadsVersion}_linux_amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-jHGQMoBjD3gJ9symB5uWOzTDFB+aF92wSTOmIvJHTXw=";
+      hash = "sha256-6tjtJpf5QtCbUe9FYMKMUfM9UlWcRJD2Niml1iOlWRI=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/gastownhall/beads/releases/download/v${beadsVersion}/beads_${beadsVersion}_linux_arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-fPpSKw9dhYmB/7ixfQ2SogbZzvy+myI779+q+F0gU3A=";
+      hash = "sha256-kj6C0hqyGnY9rZYmwdmSuFNaz7PMAWwr8bBXeWreixI=";
     };
   };
 

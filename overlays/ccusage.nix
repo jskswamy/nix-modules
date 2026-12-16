@@ -6,18 +6,18 @@ _final: prev: {
     (prev.ccusage.override {
       inherit (prev.rustPackages_1_100) rustPlatform;
     }).overrideAttrs (finalAttrs: old: {
-      version = "20.1.2";
+      version = "20.1.3";
 
       src = prev.fetchFromGitHub {
         owner = "ccusage";
         repo = "ccusage";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-a9R/y5KhceB33hDF1AMqi99tB3jpamQ4QqmAhaqAdU0=";
+        hash = "sha256-pa/8XWlrH9avauDNmafJ74Zd50P38ML1kX9gophVvN0=";
       };
 
       cargoDeps = prev.rustPackages_1_100.rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) src cargoRoot;
-        hash = "sha256-y+fmOGBsWVZRG3woMY5xa9PJgTSHDGzO8nwRVHaLxWg=";
+        hash = "sha256-BDud5hFAyU2ifcksBy/EfD34OaN24Egnl8t10vN3UEo=";
       };
 
       # Pricing table pinned by the litellm input in upstream's flake.lock

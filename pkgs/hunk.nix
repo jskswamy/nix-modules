@@ -1,11 +1,11 @@
 # Provide hunk (review-first terminal diff viewer) using pre-built binaries
 _final: prev: let
-  hunkVersion = "0.25.0";
+  hunkVersion = "0.26.0";
 
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/modem-dev/hunk/releases/download/v${hunkVersion}/hunkdiff-darwin-arm64.tar.gz";
-      hash = "sha256-XT44z+t1fxNa0KTMP5kbc3HZ5k+dTX1hXl+cX5p5zSI=";
+      hash = "sha256-lpBKIEKXZCEZChdD8ozjPbILu8QmkD4QjHTQOVCF0YY=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/modem-dev/hunk/releases/download/v${hunkVersion}/hunkdiff-darwin-x64.tar.gz";
@@ -13,11 +13,11 @@ _final: prev: let
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/modem-dev/hunk/releases/download/v${hunkVersion}/hunkdiff-linux-arm64.tar.gz";
-      hash = "sha256-YlOdnWfpYI0NoB/eKlpE+oUMOGVPV0zTrR8SWY1ZqQ4=";
+      hash = "sha256-xhYmoOa5YME3qSC+v+maMWOV32LwayHf5W3GMDEaxIo=";
     };
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/modem-dev/hunk/releases/download/v${hunkVersion}/hunkdiff-linux-x64.tar.gz";
-      hash = "sha256-eZfqiRjwvso6et6mK60GQDgdKgv0Yx9DGkbDosogkCo=";
+      hash = "sha256-cpsBSEpIeSA3eXQLG7K8Zw8IJse4fy4ADwGeiUc3b/w=";
     };
   };
 

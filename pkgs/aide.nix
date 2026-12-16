@@ -5,13 +5,13 @@
 # lib/default.nix) instead of threading a foreign flake input through this
 # repo's own overlay.
 _final: prev: let
-  version = "3.8.0";
+  version = "3.9.2";
 
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/jskswamy/aide/releases/download/v${version}/aide_${version}_darwin_arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-FXLIWDDT4QIm9N7yPDpyQYWG3EDsNIguUOuJ4/vgXNU=";
+      hash = "sha256-Yms7bebxoFDnP6DJk4bstwf88+oyYtLSWvenvPdcF3U=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/jskswamy/aide/releases/download/v${version}/aide_${version}_darwin_amd64.tar.gz";
@@ -21,12 +21,12 @@ _final: prev: let
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/jskswamy/aide/releases/download/v${version}/aide_${version}_linux_amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-DHXv9OlcdRdW0FtplRNWHVc3+/kk2LG/xnPJWOcX2bU=";
+      hash = "sha256-Pq4M3M0ul42yI2FGR7CGFtHgmYPQynrA7Bz5H0+a0GY=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/jskswamy/aide/releases/download/v${version}/aide_${version}_linux_arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-UVANofmnBVG/ZlcWsPzOC/ZWwnZ0aDGqqT0EYQoiRCQ=";
+      hash = "sha256-RkCclwVu+8+WrEnYfTRmeti7xh3GHLYCBxnbD6jz/rg=";
     };
   };
 

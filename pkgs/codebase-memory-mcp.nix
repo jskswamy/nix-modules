@@ -11,7 +11,7 @@
 # tools.codebase-memory-mcp.ui defaults to false; bump the pin once
 # upstream actually ships a distinct UI build.
 _final: prev: let
-  version = "0.12.1";
+  version = "0.13.0";
 
   mkVariant = pname: sources: let
     src = sources.${prev.stdenv.hostPlatform.system} or (throw "codebase-memory-mcp overlay: no binary pinned for ${prev.stdenv.hostPlatform.system}");
@@ -39,22 +39,22 @@ _final: prev: let
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-darwin-arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-+q0yIQvKWy9im/JtTpjhgrclX8w/fGMSRKan21aW87w=";
+      hash = "sha256-JtuLsc8gu8QypG7vy4PIngUWVIih2mUQRbVDAywdGUQ=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-darwin-amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-cad6KZJAQIyfz/JaCkH4h+H3pyMRr85JXvPgFbTaDJA=";
+      hash = "sha256-Z7k+ccLaM0a8nHbUiBGEaSkd4yFil9bn6cVUJyFw2aQ=";
     };
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-linux-amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-JBRaiZZh7xJCHB9LMzyC/OPfdXrqy6fokKOx9L/sAag=";
+      hash = "sha256-5hUDrouKhkZ+JaM8tlnmDbcBMb031QiKhDk9F5BDlXo=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-linux-arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-m+gt6lKHax/UtR31c4AerWmuCa8X2lgar1Obua1MoWU=";
+      hash = "sha256-aHE+iNdwNMEFSNfaEQeIFvxp6BJo4cfZhDIwVijn3JM=";
     };
   };
 
@@ -62,22 +62,22 @@ _final: prev: let
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-ui-darwin-arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-+q0yIQvKWy9im/JtTpjhgrclX8w/fGMSRKan21aW87w=";
+      hash = "sha256-JtuLsc8gu8QypG7vy4PIngUWVIih2mUQRbVDAywdGUQ=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-ui-darwin-amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-cad6KZJAQIyfz/JaCkH4h+H3pyMRr85JXvPgFbTaDJA=";
+      hash = "sha256-Z7k+ccLaM0a8nHbUiBGEaSkd4yFil9bn6cVUJyFw2aQ=";
     };
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-ui-linux-amd64.tar.gz";
       stripRoot = false;
-      hash = "sha256-JBRaiZZh7xJCHB9LMzyC/OPfdXrqy6fokKOx9L/sAag=";
+      hash = "sha256-5hUDrouKhkZ+JaM8tlnmDbcBMb031QiKhDk9F5BDlXo=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/DeusData/codebase-memory-mcp/releases/download/v${version}/codebase-memory-mcp-ui-linux-arm64.tar.gz";
       stripRoot = false;
-      hash = "sha256-m+gt6lKHax/UtR31c4AerWmuCa8X2lgar1Obua1MoWU=";
+      hash = "sha256-aHE+iNdwNMEFSNfaEQeIFvxp6BJo4cfZhDIwVijn3JM=";
     };
   };
 in {

@@ -1,11 +1,11 @@
 # Override entire to latest version using pre-built binaries
 _final: prev: let
-  entireVersion = "0.13.5";
+  entireVersion = "0.14.1";
 
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/entireio/cli/releases/download/v${entireVersion}/entire_darwin_arm64.tar.gz";
-      hash = "sha256-K39vOmoMXD3snOKCbGpUjETERlqpDcfglKOtSEUQ4ZI=";
+      hash = "sha256-Frmeh1910j4Qk/I3irG/tGeek9i2JaY+JdhAJxT9bMI=";
       stripRoot = false;
     };
     x86_64-darwin = prev.fetchzip {
@@ -15,12 +15,12 @@ _final: prev: let
     };
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/entireio/cli/releases/download/v${entireVersion}/entire_linux_amd64.tar.gz";
-      hash = "sha256-H3O4gurmCD5s52npSNSQpKcO4lBB8Afq4GB2BZmcv0g=";
+      hash = "sha256-4BRG0hFnuq3pzBkB+UF1x87pYXfL4I1GOuEd3PdkRro=";
       stripRoot = false;
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/entireio/cli/releases/download/v${entireVersion}/entire_linux_arm64.tar.gz";
-      hash = "sha256-hdKVmaZHlDPxfNkAOhgS95nRZHP+Ypxb/HCfbBm8UbU=";
+      hash = "sha256-MSjIjPB9MZ5b8HjroiiqBewdjUK3K2l6ATOIeOPYnh0=";
       stripRoot = false;
     };
   };
