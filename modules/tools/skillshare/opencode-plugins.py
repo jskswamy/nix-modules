@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Make Skillshare's OpenCode plugin registrations loadable by OpenCode V2.
 
-Skillshare 0.27.0 records each plugin as a file URL of its entry
-(``file://…/index.js``) and writes that into ``plugins``. OpenCode V2 skips a
-path that is not a directory, so the plugin never loads and neither do the
-skills it would register.
+Skillshare 0.27.0 recorded each plugin as a file URL of its entry
+(``file://…/index.js``) and wrote that into ``plugins``. OpenCode V2 skips a
+path that is not a directory, so this keeps any legacy file URL and adds the
+parent directory beside it.
 
-This keeps Skillshare's file URL, which is the identity it matches on the next
-sync, and adds the parent directory beside it. OpenCode skips the file and
-loads ``index.js`` from the directory. A directory previously added here is
-removed once its file URL is gone, so an uninstalled plugin does not stay loaded.
-Other plugin entries are left alone.
+Skillshare 0.38+ writes the plugin directory URL directly without a sibling
+``index.js`` entry, so existing managed directories are preserved as-is.
+Managed entries whose target no longer exists on disk are pruned; all other
+plugin entries are left alone.
 """
 
 import json
@@ -50,7 +49,7 @@ def rewrite(entries):
     kept = []
     for entry in entries:
         path = file_path(entry)
-        if managed(path) and os.path.isdir(path) and path not in wanted:
+        if managed(path) and not os.path.exists(path):
             continue
         kept.append(entry)
     present = {entry for entry in kept if isinstance(entry, str)}
