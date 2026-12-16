@@ -444,7 +444,14 @@ in {
   "nvim records the prebuilt LaTeX revision" = (nvim.xdg.dataFile."nvim/site/parser-info/latex.revision".text or "") == pkgs.vimPlugins.nvim-treesitter.builtGrammars.latex.src.rev;
   "nvim supplies pinned LaTeX queries" = nvim.xdg.dataFile ? "nvim/site/queries/latex";
   "disabled nvim writes no LaTeX parser" = !(nvimDisabled.xdg.dataFile ? "nvim/site/parser/latex.so");
-  "nvim supplies a platform compiler" = builtins.elem (lib.getName pkgs.stdenv.cc) nvimPackageNames;
+  "nvim supplies a C compiler on Linux" = let
+    linuxPkgs = import nm.inputs.nixpkgs {system = "x86_64-linux";};
+  in
+    builtins.elem (lib.getName linuxPkgs.stdenv.cc) (map lib.getName (mkOn "x86_64-linux" [T.nvim]).home.packages);
+  "nvim omits stdenv.cc on Darwin" = let
+    darwinPkgs = import nm.inputs.nixpkgs {system = "aarch64-darwin";};
+  in
+    !(builtins.elem (lib.getName darwinPkgs.stdenv.cc) (map lib.getName (mkOn "aarch64-darwin" [T.nvim]).home.packages));
   "nvim supplies parser and Mason runtimes" = builtins.all (name: builtins.elem name nvimPackageNames) [
     "tree-sitter"
     "git"

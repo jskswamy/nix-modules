@@ -309,8 +309,9 @@ It does not change `EDITOR`, `VISUAL`, or the `vi`/`vim` aliases.
 
 Neovim (LazyVim). The whole config directory is symlinked, so edits need no rebuild.
 
-- **Installs the package:** yes, plus `tools.nvim.runtimePackages`: the platform
-  C compiler, Tree-sitter CLI, Git/download/archive tools, Node/npm, Python with
+- **Installs the package:** yes, plus `tools.nvim.runtimePackages`: the C
+  compiler on Linux (macOS uses Xcode Command Line Tools), Tree-sitter CLI,
+  Git/download/archive tools, Node/npm, Python with
   pip, Go, ripgrep/fd, nil/alejandra/statix/deadnix/Pkl/Terraform, and the Java
   runtime needed by Mason's Pkl language server.
 - **Writes:** `~/.config/nvim`, plus the LaTeX parser, revision marker and

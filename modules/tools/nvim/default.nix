@@ -39,30 +39,36 @@ in {
 
     runtimePackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
-      default = with pkgs; [
-        stdenv.cc
-        tree-sitter
-        git
-        curl
-        gnutar
-        gzip
-        unzip
-        nodejs
-        (python3.withPackages (ps: [ps.pip]))
-        go
-        ripgrep
-        fd
-        nil
-        alejandra
-        statix
-        deadnix
-        ((import ../../../pkgs/pkl.nix pkgs pkgs).pkl)
-        jre_headless # Mason's pkl-lsp runs a Java archive.
-        terraform
-        imagemagick # snacks.image format conversion & PDF rasterization
-        ghostscript # PDF backend required by ImageMagick
-        poppler-utils # pdfinfo & pdftotext for multi-page PDF navigation/yank
-      ];
+      default = with pkgs;
+        lib.optionals stdenv.hostPlatform.isLinux [
+          # Clean Linux instances lack a C compiler for Tree-sitter/Mason.
+          # On macOS, Xcode Command Line Tools provides /usr/bin/clang; putting
+          # Nix's clang-wrapper on PATH shadows it and breaks CGO/go builds.
+          stdenv.cc
+        ]
+        ++ [
+          tree-sitter
+          git
+          curl
+          gnutar
+          gzip
+          unzip
+          nodejs
+          (python3.withPackages (ps: [ps.pip]))
+          go
+          ripgrep
+          fd
+          nil
+          alejandra
+          statix
+          deadnix
+          ((import ../../../pkgs/pkl.nix pkgs pkgs).pkl)
+          jre_headless # Mason's pkl-lsp runs a Java archive.
+          terraform
+          imagemagick # snacks.image format conversion & PDF rasterization
+          ghostscript # PDF backend required by ImageMagick
+          poppler-utils # pdfinfo & pdftotext for multi-page PDF navigation/yank
+        ];
       description = ''
         Parser build tools, Mason runtimes, search utilities and configured
         Nix/Pkl/Terraform commands. Mason installs the remaining language
