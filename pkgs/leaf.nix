@@ -2,24 +2,24 @@
 # from upstream GitHub releases.
 # https://github.com/RivoLink/leaf
 _final: prev: let
-  leafVersion = "1.29.3";
+  leafVersion = "1.29.4";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://github.com/RivoLink/leaf/releases/download/${leafVersion}/leaf-macos-arm64";
-      hash = "sha256-bfffpwqXMVz/ArIMvsPt1PQOohiNAu4ClIISv/Uq4a8=";
+      hash = "sha256-zTa6M6p22gUFZcBL6Z2ViJToQszAsbgkjgGlORjtTXg=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://github.com/RivoLink/leaf/releases/download/${leafVersion}/leaf-macos-x86_64";
-      hash = "sha256-CZ3qwWBBvMQXTXtRmPXM0bhQX3LvWXr8vJwV+uasIOc=";
+      hash = "sha256-FvcNooyBe4LnDKtxNK99tYN0ScVX5xozBycoRNSLM7A=";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://github.com/RivoLink/leaf/releases/download/${leafVersion}/leaf-linux-arm64";
-      hash = "sha256-8HqHvkxsy6vShkvGHB1yqiSdgyzxsqAb7ZgFKbGe8SU=";
+      hash = "sha256-4kjkwmc93lbIduYZwrVldyRvX5zx/l8qxkMEk4Odhd0=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://github.com/RivoLink/leaf/releases/download/${leafVersion}/leaf-linux-x86_64";
-      hash = "sha256-QDfL5pokggkhrVbyxDWVxSVj7Ff/zoDpuc9T0uLEDPc=";
+      hash = "sha256-u2YVna2XkGHsJw3Gk//PRRKf53FDD00+ShgD7snh8qk=";
     };
   };
 

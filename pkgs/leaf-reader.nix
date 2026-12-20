@@ -2,30 +2,30 @@
 # from upstream GitHub releases.
 # https://github.com/DeepanshuMishraa/leaf
 _final: prev: let
-  version = "0.21.3";
+  version = "0.22.1";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://github.com/DeepanshuMishraa/leaf/releases/download/v${version}/leaf-aarch64-apple-darwin.tar.gz";
-      hash = "sha256-ByQU7KAVSJYFjGE02sm4pxn37aZ78NIt26gQffGxMBY=";
+      hash = "sha256-OM0bva01RgZeejbpcam/s8F8mOyLxUav7YNZG1juos8=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://github.com/DeepanshuMishraa/leaf/releases/download/v${version}/leaf-x86_64-apple-darwin.tar.gz";
-      hash = "sha256-LSKnMGrBy2+RW460Cq61AvehbyWTwMebZ9wFfGjLDjs=";
+      hash = "sha256-RPPcGt7KjpfiqWhPgYLT6TtfLW6vrahgD+9/bdrvRqw=";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://github.com/DeepanshuMishraa/leaf/releases/download/v${version}/leaf-aarch64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-s49UvGIoK80041qY1zmTAhKe87e0pzsEcewsU2sCvZo=";
+      hash = "sha256-rvuaApa1L528tLX4KtgWM28UHz44xXrtvuEEvxDVoM0=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://github.com/DeepanshuMishraa/leaf/releases/download/v${version}/leaf-x86_64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-4+ByDFYmdGShZg4xZ2s7tTABtbX5DREbgb73aKUSxWY=";
+      hash = "sha256-zoXsuVDd2HFG9b2WXwI0e8K2++lV71kETQs2SBxmjfg=";
     };
   };
 
   rexPlugin = prev.fetchurl {
     url = "https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v${version}/lua/leaf/init.lua";
-    hash = "sha256-WXvWsBJDuZuxsxXsnmuq9u8Cu58lfOL+JxO6IbnkWA0=";
+    hash = "sha256-EhYtjhGk44u3Vo1OEzMl0+wEdc+6PymFX/A3tB1ITwo=";
   };
 
   src =

@@ -2,26 +2,26 @@
 # official pre-built binaries instead of nixpkgs, which lags upstream's
 # release cadence.
 _final: prev: let
-  version = "1.5.31";
-  buildId = "6688508300099584";
+  version = "1.6.2";
+  buildId = "6330288968695808";
   wholeVersion = "${version}-${buildId}";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha512-ICAHXNmJFbZOnb6yNErXdOaxEZtWhHO0kulMeUPyUk2A0vmzH2hbHBqE5V2JyGSNnvjcayUiG9Pjlot7Afznaw==";
+      hash = "sha512-KcN9LigJ7qDulvrrV3Pj+/WuUrRK9m82/HiNFFBv4e89ySGaFa/V9y/FT59+f8KDXySyPALw9cIIZkwfKKzTAA==";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-x64/cli_mac_x64.tar.gz";
-      hash = "sha512-AsDRunOo8Lj1lxRj2BiKrU+aIc8p0Vm5DsDz8hZuTsu4lDc0s9vUwpJV94gutSTd3nf6vYK+MFM057cJPtXc9A==";
+      hash = "sha512-u21j/1GGFaraj8IktU+1si2RbjEcM/MBrrKlQpW3UQ/sjwitYdxDKiLFQGLH5G9QrQooBbCIJECKeiigYJfkiw==";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha512-uaxVGNEXqDoueFqdjoL5I6O5D8K6v0EvzpDTdNgmJ6G0DjtUiWQg5wsssuy92SuoPxSxQAylQ9N32hreNDe7mw==";
+      hash = "sha512-OqSeEl4zzD0QrhU07cRNAgOMoRb+ubzpfzuD0eTlgJv6t9XldwxiWvGvd9VXGtzDmeYSHEtygXrask4n6/fa4g==";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha512-HZNW8BEE9DrYUQCa0K/Sjt+Qn+jj0hdGlxSEGkTjj3iGF0aPpGmQuVpT0+Vrf+NgK3bch4E2QhXd1tSYzRUnuQ==";
+      hash = "sha512-4RENsl890q2hXe2+idDNf8t2BtWAALAsYWZpkwcsSFOCVkugWdL0iKzvlNJziEDBwfmMv2rf3i6+CJC7ehf8hA==";
     };
   };
 

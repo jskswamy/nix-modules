@@ -1,21 +1,21 @@
 # Provide pkl from upstream GitHub release binaries instead of nixpkgs,
 # avoiding the 1.2 GB JVM closure and Java deprecation warnings.
 _: prev: let
-  pklVersion = "0.33.1";
+  pklVersion = "0.33.2";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://github.com/apple/pkl/releases/download/${pklVersion}/pkl-macos-aarch64";
-      hash = "sha256-b5Pd9lJKV3G9S2694RAQxt/ujjqJBv/rqo9S+KC6Frc=";
+      hash = "sha256-f5hWkz1QCHB/eE95nJywbNK3yfFUtTNUsbikOijc9jY=";
     };
     # No x86_64-darwin: upstream stopped publishing pkl-macos-amd64 in 0.33.0.
     aarch64-linux = prev.fetchurl {
       url = "https://github.com/apple/pkl/releases/download/${pklVersion}/pkl-linux-aarch64";
-      hash = "sha256-SnUgltqxPXQy4fCk8SGYM9+V4eNs4LjUJLDtss1UNvk=";
+      hash = "sha256-xAlFBz/gcdCFvRdVmh19XsEF7y3//07Q+T0uOqNlqTI=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://github.com/apple/pkl/releases/download/${pklVersion}/pkl-linux-amd64";
-      hash = "sha256-rLypu08xE50J4pXQPJ+yX3ft9adK9OdytWsy3G3BfEQ=";
+      hash = "sha256-u+1SrneKG0A6kZ5oWHhiFJvdS2tru4ad9Mkqowv7Lc4=";
     };
   };
 

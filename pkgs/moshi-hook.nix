@@ -6,24 +6,24 @@
 # this formula only unpacks a prebuilt binary and never compiles anything.
 # Fetching the same binary directly via Nix skips that check entirely.
 _final: prev: let
-  moshiHookVersion = "0.4.84";
+  moshiHookVersion = "0.4.87";
 
   sources = {
     aarch64-darwin = prev.fetchurl {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook-app_Darwin_arm64.tar.gz";
-      hash = "sha256-GQLOvcnR3mTkGNsOizSzH0/rdPiC1D8nayYJcghCcoI=";
+      hash = "sha256-x8C0xdAVkIEZnAC5S+9zv0k7YrxIqaNL561fRv30J0A=";
     };
     x86_64-darwin = prev.fetchurl {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook-app_Darwin_x86_64.tar.gz";
-      hash = "sha256-mY/+a74jtnDkb7wKvUrDufdbV9XefyvyxZzpW4GpjFw=";
+      hash = "sha256-inyruEj0nc0vYq/FYN6UPtLSFTgFsNgIQ13ZInxifhQ=";
     };
     aarch64-linux = prev.fetchurl {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Linux_arm64.tar.gz";
-      hash = "sha256-nA0Z55nViI5NVASooAG1aRhuv7Pt/4xbQHNEqESFmgI=";
+      hash = "sha256-rZWs8+VFM4QNQJSnaxlJ9lQED68V8mGa+9a0Am+6K5I=";
     };
     x86_64-linux = prev.fetchurl {
       url = "https://cdn.getmoshi.app/hook/v${moshiHookVersion}/moshi-hook_Linux_x86_64.tar.gz";
-      hash = "sha256-bIcTv9L7I93aGkhJZF2zJlGxlNcpROyrSY5i6oPWChA=";
+      hash = "sha256-vl2cVBCtHL32GaymJDveIr78JTxtPJ2APmCiog22fBo=";
     };
   };
 

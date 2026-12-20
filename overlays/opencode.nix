@@ -1,26 +1,26 @@
 # Use upstream V2 binaries: nixpkgs still packages V1.
 _final: prev: let
-  version = "2.5.1";
+  version = "2.6.5";
   sources = {
     aarch64-darwin = prev.fetchzip {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-darwin-arm64.zip";
       stripRoot = false;
-      hash = "sha256-5FvhW1k2/TE1b10TWr0QiIXTnKC+q2rK99ffJuIabVE=";
+      hash = "sha256-O3oSIfItPhvd9O/cd38za3fJwIGmh98nFngQRQgCPvw=";
     };
     x86_64-darwin = prev.fetchzip {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-darwin-x64-baseline.zip";
       stripRoot = false;
-      hash = "sha256-DgxRigGjOyZ73GUiCX+nolTRUV0bNJPyf8BZYkfspj4=";
+      hash = "sha256-UIfD21hnLOyhLLa0/UiF+bWGgODMAx3gDBSO4SQ+mxo=";
     };
     x86_64-linux = prev.fetchzip {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-linux-x64-baseline-musl.tar.gz";
       stripRoot = false;
-      hash = "sha256-FA+L8Xa4ukDHNFqtsxrDI27K74VnRZo+z6iBTHCN0CQ=";
+      hash = "sha256-CyJ3cms+JxCza+syD13kmykbzV8CKIVwiote40uy/qs=";
     };
     aarch64-linux = prev.fetchzip {
       url = "https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-linux-arm64-musl.tar.gz";
       stripRoot = false;
-      hash = "sha256-i6usivA1AZeYOR1GvKpeQO19CZiYWehbbnW3/ElEaPo=";
+      hash = "sha256-2ow0L98AKwaPYsFAms7I0kmbLrba/lm8N4khb4dpd5w=";
     };
   };
 in {
