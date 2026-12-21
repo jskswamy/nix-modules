@@ -608,6 +608,19 @@ in {
   "zoxide enables programs.zoxide" = zoxide.programs.zoxide.enable;
   "zoxide off does not enable it" = !(mk [T.zoxide {tools.zoxide.enable = false;}]).programs.zoxide.enable;
   "zoxide installs its package" = installs zoxide "zoxide";
+  "zoxide sets the j and ji aliases" = zoxide.home.shellAliases.j == "z" && zoxide.home.shellAliases.ji == "zi";
+  "disabled zoxide sets no j or ji aliases" = let
+    d = mk [T.zoxide {tools.zoxide.enable = false;}];
+  in
+    !(d.home.shellAliases ? j) && !(d.home.shellAliases ? ji);
+  "zoxide omits j and ji aliases when jump is enabled" = let
+    both = mk [T.zoxide T.jump];
+  in
+    !(both.home.shellAliases ? j) && !(both.home.shellAliases ? ji);
+  "zoxide respects explicit enableJumpAliases = false" = let
+    off = mk [T.zoxide {tools.zoxide.enableJumpAliases = false;}];
+  in
+    !(off.home.shellAliases ? j) && !(off.home.shellAliases ? ji);
 
   "yazi installs package and preview helpers" =
     installs yazi "yazi"
